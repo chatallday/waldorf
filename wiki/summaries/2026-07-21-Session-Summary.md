@@ -33,7 +33,7 @@ Wire Gemini-powered AI semantic search into `GlobalSearchBar.tsx`, run in parall
 
 ## KEY FACTS
 - **Repo local path:** `F:/Mike d drive/Mike Webs/Client Projects/Nina - Waldorf and Steiner Education App/github-files`
-- **Gemini API key (localStorage override supported):** `AIzaSyD4rTTIKR8qybhvm4a2DLWJtEHvmG5vOE4`
+- **Gemini API key (localStorage override supported):** 
 - **Teable PAT (in env, lest anyone paste into chat):** managed via `.env`, `TEABLE_API_KEY=teable_accv7ta35…`
 - **Local dev port:** `8081` (per `project_manifest.json`); user has flagged `3000/3005` are taken/used elsewhere.
 - **Admin login:** URL `/admin` or `?view=admin`, email `admin@thewaldorfpath.com`, password `admin`.
