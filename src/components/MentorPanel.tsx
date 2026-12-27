@@ -683,7 +683,7 @@ export function MentorPanel({ recommendedTags, initialSelectedMentorId, onClearI
       <div className="space-y-3">
         <button onClick={() => {
           setShowUpgradeModal(false);
-          window.open(upgradeModalUrl, '_blank');
+          window.open(upgradeModalUrl, '_blank', 'noopener,noreferrer');
         }} className="w-full py-2.5 bg-sage text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all shadow-md cursor-pointer border-none">
           Upgrade to Seeker Pro ($9.99/mo)
         </button>

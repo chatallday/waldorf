@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Waldorf Beeswax Candles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: single centered column, Roman-numbered sections. */
+:root{--paper:#f5ede0;--warm:#efe3cf;--deep:#e8d8bd;--ink:#3b2a1a;--soft:#6b5840;--rust:#a8492a;--moss:#5a6b3f;--wool:#b8a583;--thread:#c8865f;--shadow:rgba(59,42,26,.08);
+--c-yellow:#d9a82b;--c-red:#c23a32;--c-purple:#8a3a86;--c-indigo:#4b3f9c;--c-green:#7aa24a;--c-dgreen:#2f5a3a;--c-blue:#2f86d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#211a12;--warm:#2b2218;--deep:#41341f;--ink:#efe3cf;--soft:#c9b898;--rust:#e0825f;--moss:#a5b87c;--wool:#8a7558;--thread:#d99a73;--shadow:rgba(0,0,0,.3);
+--c-yellow:#e8bd4a;--c-red:#e2605a;--c-purple:#c46fc0;--c-indigo:#8e84e0;--c-green:#9bc46a;--c-dgreen:#5f9a70;--c-blue:#5aa8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#211a12;--warm:#2b2218;--deep:#41341f;--ink:#efe3cf;--soft:#c9b898;--rust:#e0825f;--moss:#a5b87c;--wool:#8a7558;--thread:#d99a73;--shadow:rgba(0,0,0,.3);
+--c-yellow:#e8bd4a;--c-red:#e2605a;--c-purple:#c46fc0;--c-indigo:#8e84e0;--c-green:#9bc46a;--c-dgreen:#5f9a70;--c-blue:#5aa8f0;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:19px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.container{max-width:820px;margin:0 auto;padding-block:56px 90px;padding-inline:12px}
+header{text-align:center;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--deep);position:relative}
+header::after{content:'✦';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--wool);padding:0 16px;font-size:16px}
+.eyebrow{font-family:'Caveat',cursive;font-size:24px;color:var(--rust)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,6vw,58px);line-height:1.1;margin:6px 0 14px;text-wrap:balance}
+.subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--soft);max-width:600px;margin:0 auto}
+.toc{background:var(--warm);border:1px solid var(--deep);border-radius:4px;padding:24px 32px;margin-bottom:56px;box-shadow:0 2px 8px var(--shadow)}
+.toc-title{font-family:'Caveat',cursive;color:var(--rust);font-size:22px}
+.toc ol{list-style:none;counter-reset:t}
+.toc li{counter-increment:t;padding:6px 0;border-bottom:1px dotted var(--deep);display:flex;align-items:baseline}
+.toc li:last-child{border:none}
+.toc li::before{content:counter(t,upper-roman) ".";color:var(--rust);font-weight:600;margin-right:12px;min-width:32px;font-family:'Cormorant Garamond',serif}
+.toc a{color:var(--ink);text-decoration:none;font-size:18px}.toc a:hover,.toc a:focus-visible{color:var(--rust)}
+a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+section{margin-bottom:64px;scroll-margin-top:40px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;color:var(--rust);margin-bottom:18px;line-height:1.2;text-wrap:balance}
+h2 .roman{font-style:italic;font-weight:400;color:var(--wool);margin-right:12px;font-size:27px}
+p{margin-bottom:16px}p.lead{font-size:21px;font-style:italic;color:var(--soft)}
+.tender{background:color-mix(in srgb,var(--moss) 8%,transparent);border:1px dashed var(--moss);border-radius:3px;padding:18px 24px;margin:22px 0;font-size:17px;color:var(--soft);line-height:1.6}
+footer{text-align:center;padding-top:36px;margin-top:70px;border-top:1px solid var(--deep);color:var(--soft);font-style:italic;font-size:17px}
+@media(max-width:600px){body{font-size:18px}.container{padding-block:40px 70px;padding-inline:4px}h2{font-size:29px}.toc{padding:20px 22px}}
+p:last-child{margin-bottom:0}
+ul.list,ol.steps{margin:0 0 16px 0;padding-left:26px}ul.list li,ol.steps li{margin-bottom:8px}ol.steps li::marker{color:var(--rust);font-weight:600}
+.tender{background:color-mix(in srgb,var(--moss) 8%,transparent);border:1px dashed var(--moss);border-radius:3px;padding:18px 24px;margin:22px 0;font-size:17px;color:var(--soft);line-height:1.6}
+.tender strong{display:block;font-family:'Caveat',cursive;color:var(--moss);font-size:22px;margin-bottom:4px}
+p a{color:var(--rust);text-underline-offset:3px}
+</style>
+</head><body>
+<div class="container">
+<header>
+<div class="eyebrow">A simple craft</div>
+<h1>Waldorf Beeswax Candles</h1>
+<p class="subtitle">How to make rolled and dipped candles from natural beeswax.</p>
+</header>
+
+<nav class="toc"><div class="toc-title">On this page</div><ol>
+<li><a href="#why">What you are making</a></li>
+<li><a href="#materials">Materials</a></li>
+<li><a href="#prepare">Prepare the wax and wick</a></li>
+<li><a href="#roll">Roll the candle</a></li>
+<li><a href="#dipped">Dipped candles</a></li>
+<li><a href="#bowls">Luminary beeswax bowls</a></li>
+<li><a href="#care">Burning and safety</a></li>
+</ol></nav>
+
+<section id="why">
+<h2><span class="roman">I.</span>What you are making</h2>
+<p class="lead">A warm, golden light made by your own hands.</p>
+<p>Waldorf candles are made from natural beeswax, most often by rolling a sheet of beeswax around a cotton wick. They burn cleanly, smell faintly of honey, and are simple enough that children can make them. They are lit at the seasonal table, at birthdays, at festivals and at story time.</p>
+</section>
+
+<section id="materials">
+<h2><span class="roman">II.</span>Materials</h2>
+<ul class="list">
+<li>Beeswax sheets, in natural or dyed colors. A standard sheet is about 8 × 16 inches.</li>
+<li>Braided cotton candle wick, sized for the candle’s thickness. Ask the supplier which size suits a candle of about 1 inch across.</li>
+<li>Sharp scissors or a craft knife and a ruler.</li>
+<li>A hairdryer (optional, for gently warming the wax).</li>
+<li>A flat, clean table or cutting board.</li>
+</ul>
+</section>
+
+<section id="prepare">
+<h2><span class="roman">III.</span>Prepare the wax and wick</h2>
+<ol class="steps">
+<li>Work in a warm room. Cold beeswax cracks when rolled. If the sheet feels stiff, warm it with a hairdryer on low for a few seconds until it is soft and bends easily.</li>
+<li>Cut the sheet to the size you want. For a standard straight candle, use the sheet as it is or cut it in half to make two shorter candles.</li>
+<li>Cut a piece of wick about one inch longer than the width of the sheet, so a little sticks out at the top for lighting.</li>
+</ol>
+</section>
+
+<section id="roll">
+<h2><span class="roman">IV.</span>Roll the candle</h2>
+<p>Rolled candles are the version for children from preschool through kindergarten. They are simple and quick, and little hands can manage them.</p>
+<ol class="steps">
+<li>Lay the wick along one short edge of the sheet, with the extra length sticking out at the top.</li>
+<li>Fold the edge of the wax over the wick and press it down firmly so the wick is held in place.</li>
+<li>Roll slowly and evenly, keeping the bottom edge straight and the roll tight. Use both hands and press gently as you go.</li>
+<li>When you reach the end, press the last edge into the candle with your thumb and smooth it along the seam so it stays closed.</li>
+<li>Trim the wick to about half an inch. Stand the candle on its base to check that it sits flat.</li>
+</ol>
+<div class="tender"><strong>A tapered candle</strong>To make a tapered candle, cut the sheet diagonally from corner to corner, then roll each triangle starting from the wide edge. The narrow end becomes the top.</div>
+<p>Once the candle is firm, it can be decorated with <a href="https://www.amazon.com/Decorating-Beeswax-Narrow-Sheets-Assortment/dp/B0013GKYQU" target="_blank" rel="noopener">Stockmar decorating wax</a>.</p>
+</section>
+
+<section id="dipped">
+<h2><span class="roman">V.</span>Dipped candles</h2>
+<p>Candle dipping begins in first grade, when children are ready for slower, patient work. It is a quiet way to make candles, and a lovely seasonal activity.</p>
+<ol class="steps">
+<li>Melt beeswax in a double boiler or in a tall metal can set in a pot of water. Never melt wax over direct heat.</li>
+<li>Tie a length of wick to a stick or dowel, with a small weight on the end so it hangs straight.</li>
+<li>Dip the wick into the melted wax, lift it out slowly, and let the wax dry for 10 to 15 seconds before dipping again.</li>
+<li>Repeat many times. Each dip adds a thin layer and the candle slowly grows thicker. It usually takes 15 to 20 dips before the candle is sturdy. Straighten it gently with your fingers between dips if it curves.</li>
+<li>When the candle is the thickness you want, let it harden fully, then trim the bottom and the wick.</li>
+</ol>
+<p>Once the candle is firm, it can be decorated with <a href="https://www.amazon.com/Decorating-Beeswax-Narrow-Sheets-Assortment/dp/B0013GKYQU" target="_blank" rel="noopener">Stockmar decorating wax</a>.</p>
+</section>
+
+<section id="bowls">
+<h2><span class="roman">VI.</span>Luminary beeswax bowls</h2>
+<p>A beeswax bowl glows softly when a small light is placed inside it. It is made by dipping, using a balloon as the form. It is also fun to decorate with pressed flowers and leaves.</p>
+<ol class="steps">
+<li>Fill a small round balloon with water and tie it off. The balloon needs water in it, otherwise the warm wax will make it pop. Choose the size of the bowl you want.</li>
+<li>Melt beeswax in a double boiler or in a tall metal can set in a pot of water. Never melt wax over direct heat.</li>
+<li>Dip the balloon into the melted wax, lift it out, and let the wax dry for 10 to 15 seconds before dipping again. Dip only the lower part, as far up as you want the bowl to reach.</li>
+<li>Repeat the dipping. It usually takes 15 to 20 dips before the bowl is sturdy. Thicker walls make a stronger bowl, thinner walls let more light through.</li>
+<li>Rub a glue stick on the back of a dried flower or leaf and press it onto the wax. Arrange as many as you like around the bowl.</li>
+<li>Dip the balloon in the wax once more to seal the flowers and leaves under a thin layer of beeswax.</li>
+<li>Let the wax harden fully. Then empty the balloon and lift it away from the wax.</li>
+<li>Trim or smooth the rim with warm fingers or a knife, and make sure the bowl sits flat.</li>
+<li>Place a tealight inside, in its own holder.</li>
+</ol>
+<p>Once the bowl is firm, it can be decorated with <a href="https://www.amazon.com/Decorating-Beeswax-Narrow-Sheets-Assortment/dp/B0013GKYQU" target="_blank" rel="noopener">Stockmar decorating wax</a>.</p>
+</section>
+
+<section id="care">
+<h2><span class="roman">VII.</span>Burning and safety</h2>
+<ul class="list">
+<li>Trim the wick to about a quarter inch before each lighting.</li>
+<li>Burn candles on a stable, heat-proof holder, away from anything that can catch fire.</li>
+<li>Never leave a burning candle unattended, and always keep children’s candle-lighting supervised by an adult.</li>
+<li>Keep melting wax away from direct flame. Wax over direct heat can ignite.</li>
+<li>Store candles somewhere cool and out of direct sun. A pale bloom on the surface is natural and harmless, and it wipes off with a soft cloth.</li>
+</ul>
+</section>
+
+<footer>✦ <span>Made by hand, burned with care</span> ✦</footer>
+</div>
+</body></html>

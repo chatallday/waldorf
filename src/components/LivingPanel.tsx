@@ -203,7 +203,7 @@ export function LivingPanel({ initialSubTab = 'curriculum' }: LivingPanelProps) 
                           <a
                             href={`https://${item.curriculumGuideLink}`}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 text-sage hover:underline text-xs font-bold uppercase tracking-wider"
                           >
                             Guide
@@ -319,7 +319,7 @@ export function LivingPanel({ initialSubTab = 'curriculum' }: LivingPanelProps) 
                       <a
                         href={`https://${pillar.referenceLink}`}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="text-earth font-bold hover:underline flex items-center gap-0.5 shrink-0"
                       >
                         Publisher

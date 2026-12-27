@@ -12,7 +12,7 @@ export function AboutModalContent() {
         </div>
       </div>
 
-      <div className="border-t border-[#e8ece0] mb-8" />
+      <div className="border-t border-border mb-8" />
 
       <div>
         <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '20px', color: '#2a3a2a', marginBottom: '14px', letterSpacing: '0.03em' }}>The Birth of Waldorf Education</div>
@@ -23,20 +23,20 @@ export function AboutModalContent() {
         </div>
       </div>
 
-      <div className="border-t border-[#e8ece0] mb-8" />
+      <div className="border-t border-border mb-8" />
 
       <div>
         <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '20px', color: '#2a3a2a', marginBottom: '20px', letterSpacing: '0.03em' }}>The Heart of Waldorf Education</div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-          <div className="bg-[#edf2f8] border-t-3 border-[#1a3050] rounded-lg p-5">
+          <div className="bg-cream-soft border-t-3 border-[#1a3050] rounded-lg p-5">
             <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '16px', color: '#1a3050', marginBottom: '8px' }}>✦ Head — Thinking</div>
             <div style={{ fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: '13px', color: '#4a4a40', lineHeight: '1.8' }}>Education of the mind — not with dry facts alone, but through imagination, story, wonder and inquiry. The child's thinking is kindled, not stuffed. Knowledge earned through experience stays forever.</div>
           </div>
-          <div className="bg-[#fdf5e8] border-t-3 border-[#5a3000] rounded-lg p-5">
+          <div className="bg-beige border-t-3 border-[#5a3000] rounded-lg p-5">
             <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '16px', color: '#5a3000', marginBottom: '8px' }}>✦ Heart — Feeling</div>
             <div style={{ fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: '13px', color: '#4a4a40', lineHeight: '1.8' }}>Education of the feeling life — through music, painting, drama, storytelling, the arts and the beauty of the natural world. A child whose feeling life is nourished grows into an adult with empathy, reverence and moral courage.</div>
           </div>
-          <div className="bg-[#eef4ef] border-t-3 border-[#1a4a20] rounded-lg p-5">
+          <div className="bg-beige-deep/70 border-t-3 border-[#1a4a20] rounded-lg p-5">
             <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '16px', color: '#1a4a20', marginBottom: '8px' }}>✦ Hands — Willing</div>
             <div style={{ fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: '13px', color: '#4a4a40', lineHeight: '1.8' }}>Education of the will — through handwork, woodwork, gardening, cooking, building and making. A child who has worked with their hands knows their own capacity. They have courage, patience and the quiet confidence of one who has made something real.</div>
           </div>
@@ -46,7 +46,7 @@ export function AboutModalContent() {
         </div>
       </div>
 
-      <div className="border-t border-[#e8ece0] mb-8" />
+      <div className="border-t border-border mb-8" />
 
       <div>
         <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '20px', color: '#2a3a2a', marginBottom: '14px', letterSpacing: '0.03em' }}>What Makes Waldorf Different</div>
@@ -57,9 +57,9 @@ export function AboutModalContent() {
         </div>
       </div>
 
-      <div className="border-t border-[#e8ece0] mb-8" />
+      <div className="border-t border-border mb-8" />
 
-      <div className="bg-gradient-to-br from-[#fffbf0] to-[#f5f2ea] border border-[#d4a84c] rounded-xl p-6">
+      <div className="bg-gradient-to-br from-cream-soft to-beige border border-border rounded-xl p-6">
         <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '18px', color: '#2a3a2a', marginBottom: '12px', letterSpacing: '0.03em' }}>This Directory — For You</div>
         <div style={{ fontFamily: "'Cormorant Garamond',Georgia,serif", fontSize: '14px', color: '#4a4a40', lineHeight: '1.9' }}>
           Whether you are a parent discovering Waldorf for the first time, a teacher of many years looking for a particular resource, a homeschooling family building your rhythm from scratch, or a practitioner seeking connection with the wider community — <strong>The Waldorf Path</strong> is for you.<br /><br />
@@ -68,7 +68,7 @@ export function AboutModalContent() {
         </div>
       </div>
 
-      <div className="border-t border-[#e8ece0] mb-8" />
+      <div className="border-t border-border mb-8" />
 
       <div>
         <div style={{ fontFamily: "'Antropos','Cormorant Garamond',serif", fontSize: '20px', color: '#2a3a2a', marginBottom: '14px', letterSpacing: '0.03em' }}>About Us</div>

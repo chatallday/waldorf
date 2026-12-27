@@ -113,25 +113,25 @@ export function ArticleViewer({ filePath, title, onBack }: ArticleViewerProps) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 size={24} className="animate-spin text-sage" />
-        <span className="ml-3 text-sage font-serif italic">Loading article...</span>
+      <div className="flex items-center justify-center py-20 bg-cream">
+        <Loader2 size={24} className="animate-spin text-[#3a6b3e]" />
+        <span className="ml-3 text-[#3a6b3e] font-serif italic">Loading article...</span>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex flex-col items-center justify-center py-20 px-4">
-        <AlertCircle size={32} className="text-coral mb-3" />
+      <div className="flex flex-col items-center justify-center py-20 px-4 bg-cream">
+        <AlertCircle size={32} className="text-red-700 mb-3" />
         <p className="text-ink-soft font-serif italic mb-4">Could not load article.</p>
         <div className="flex gap-3">
           <button onClick={() => setRetryKey(k => k + 1)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-sage text-white rounded-xl text-sm font-bold hover:bg-sage-light transition-colors cursor-pointer">
+            className="flex items-center gap-1.5 px-4 py-2 bg-sage-strong text-white rounded-xl text-sm font-bold hover:opacity-90 transition-colors cursor-pointer">
             <RefreshCw size={14} /> Retry
           </button>
           <button onClick={onBack}
-            className="px-4 py-2 bg-white border border-border text-ink-soft rounded-xl text-sm font-bold hover:bg-sage-pale/50 transition-colors cursor-pointer">
+            className="px-4 py-2 bg-cream-soft border border-border text-ink-soft rounded-xl text-sm font-bold hover:bg-beige transition-colors cursor-pointer">
             Back to Resources
           </button>
         </div>
@@ -140,18 +140,18 @@ export function ArticleViewer({ filePath, title, onBack }: ArticleViewerProps) {
   }
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="sticky top-0 z-10 bg-white/90 backdrop-blur-sm border-b border-border/40 shrink-0">
+    <div className="flex flex-col h-full bg-cream text-ink">
+      <div className="sticky top-0 z-10 bg-cream-soft/95 backdrop-blur-sm border-b border-border/60 shrink-0">
         <div className="flex items-center gap-3 px-4 py-3">
           <button onClick={onBack}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold text-sage hover:bg-sage-pale/50 rounded-xl transition-colors cursor-pointer">
+            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold text-[#3a6b3e] hover:bg-beige/70 rounded-xl transition-colors cursor-pointer">
             <ArrowLeft size={16} /> Back
           </button>
           <span className="text-sm font-semibold text-ink truncate">{title}</span>
           <div className="ml-auto">
             {!isPdf && (
               <button onClick={() => setUseIframe(!useIframe)}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold text-sage hover:bg-sage-pale/50 rounded-xl transition-colors cursor-pointer">
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-bold text-[#3a6b3e] hover:bg-beige/70 rounded-xl transition-colors cursor-pointer">
                 {useIframe ? (
                   <> <Minimize2 size={16} /> Simple View </ >
                 ) : (
@@ -162,7 +162,7 @@ export function ArticleViewer({ filePath, title, onBack }: ArticleViewerProps) {
           </div>
         </div>
       </div>
-      <div className={`flex-1 ${isPdf ? 'min-h-0' : 'overflow-y-auto'}`}>
+      <div className={`flex-1 bg-cream ${isPdf ? 'min-h-0' : 'overflow-y-auto'}`}>
         <ArticleContent 
           html={html} 
           rawHtml={rawHtml} 

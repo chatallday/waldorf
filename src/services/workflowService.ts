@@ -288,6 +288,8 @@ export interface WaldorfResource {
   searchAliases?: string[];
   language?: string;
   country?: string;
+  tags?: string[];
+  isSupplier?: boolean;
 }
 
 export async function getResources(): Promise<WaldorfResource[]> {
@@ -317,6 +319,7 @@ export async function getResources(): Promise<WaldorfResource[]> {
         id: r.id, title: r.title, category: r.category, grade: r.grade,
         fileLink: r.fileLink, isFree: r.isFree, contentType: r.contentType,
         description: r.description, topicTags: r.topicTags, searchAliases: r.searchAliases, language: r.language,
+        tags: r.tags || [], isSupplier: r.isSupplier || false,
       }))];
     } catch {
       return teableResources;
@@ -329,6 +332,7 @@ export async function getResources(): Promise<WaldorfResource[]> {
         id: r.id, title: r.title, category: r.category, grade: r.grade,
         fileLink: r.fileLink, isFree: r.isFree, contentType: r.contentType,
         description: r.description, topicTags: r.topicTags, searchAliases: r.searchAliases, language: r.language,
+        tags: r.tags || [], isSupplier: r.isSupplier || false,
       }));
     } catch {
       return [];
@@ -346,6 +350,7 @@ export async function getArticles(category?: string): Promise<WaldorfResource[]>
           id: a.id, title: a.title, description: a.description, category: a.category,
           grade: a.grade || 'All Grades', fileLink: a.filePath, isFree: true,
           contentType: 'article' as const, topicTags: a.topicTags, language: a.language,
+          tags: a.tags || [], isSupplier: a.isSupplier || false,
         }))
       : getLocalArticles();
     if (category) return localArticles;
@@ -366,6 +371,7 @@ export async function getArticleById(id: string): Promise<WaldorfResource | null
       grade: article.grade || 'All Grades', fileLink: article.filePath,
       isFree: true, contentType: article.contentType, description: article.description,
       topicTags: article.topicTags, language: article.language,
+      tags: article.tags || [], isSupplier: article.isSupplier || false,
     };
   } catch {
     return null;

@@ -1,0 +1,103 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Illustration</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: single centered column, Roman-numbered sections. */
+:root{--paper:#f5ede0;--warm:#efe3cf;--deep:#e8d8bd;--ink:#3b2a1a;--soft:#6b5840;--rust:#a8492a;--moss:#5a6b3f;--wool:#b8a583;--thread:#c8865f;--shadow:rgba(59,42,26,.08);
+--c-yellow:#d9a82b;--c-red:#c23a32;--c-purple:#8a3a86;--c-indigo:#4b3f9c;--c-green:#7aa24a;--c-dgreen:#2f5a3a;--c-blue:#2f86d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#211a12;--warm:#2b2218;--deep:#41341f;--ink:#efe3cf;--soft:#c9b898;--rust:#e0825f;--moss:#a5b87c;--wool:#8a7558;--thread:#d99a73;--shadow:rgba(0,0,0,.3);
+--c-yellow:#e8bd4a;--c-red:#e2605a;--c-purple:#c46fc0;--c-indigo:#8e84e0;--c-green:#9bc46a;--c-dgreen:#5f9a70;--c-blue:#5aa8f0;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#211a12;--warm:#2b2218;--deep:#41341f;--ink:#efe3cf;--soft:#c9b898;--rust:#e0825f;--moss:#a5b87c;--wool:#8a7558;--thread:#d99a73;--shadow:rgba(0,0,0,.3);
+--c-yellow:#e8bd4a;--c-red:#e2605a;--c-purple:#c46fc0;--c-indigo:#8e84e0;--c-green:#9bc46a;--c-dgreen:#5f9a70;--c-blue:#5aa8f0;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'EB Garamond',Georgia,serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:19px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.container{max-width:820px;margin:0 auto;padding-block:56px 90px;padding-inline:12px}
+header{text-align:center;margin-bottom:56px;padding-bottom:36px;border-bottom:1px solid var(--deep);position:relative}
+header::after{content:'✦';position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);background:var(--paper);color:var(--wool);padding:0 16px;font-size:16px}
+.eyebrow{font-family:'Caveat',cursive;font-size:24px;color:var(--rust)}
+h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:clamp(36px,6vw,58px);line-height:1.1;margin:6px 0 14px;text-wrap:balance}
+.subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--soft);max-width:600px;margin:0 auto}
+.toc{background:var(--warm);border:1px solid var(--deep);border-radius:4px;padding:24px 32px;margin-bottom:56px;box-shadow:0 2px 8px var(--shadow)}
+.toc-title{font-family:'Caveat',cursive;color:var(--rust);font-size:22px}
+.toc ol{list-style:none;counter-reset:t}
+.toc li{counter-increment:t;padding:6px 0;border-bottom:1px dotted var(--deep);display:flex;align-items:baseline}
+.toc li:last-child{border:none}
+.toc li::before{content:counter(t,upper-roman) ".";color:var(--rust);font-weight:600;margin-right:12px;min-width:32px;font-family:'Cormorant Garamond',serif}
+.toc a{color:var(--ink);text-decoration:none;font-size:18px}.toc a:hover,.toc a:focus-visible{color:var(--rust)}
+a:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+section{margin-bottom:64px;scroll-margin-top:40px}
+h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;color:var(--rust);margin-bottom:18px;line-height:1.2;text-wrap:balance}
+h2 .roman{font-style:italic;font-weight:400;color:var(--wool);margin-right:12px;font-size:27px}
+p{margin-bottom:16px}p.lead{font-size:21px;font-style:italic;color:var(--soft)}
+.tender{background:color-mix(in srgb,var(--moss) 8%,transparent);border:1px dashed var(--moss);border-radius:3px;padding:18px 24px;margin:22px 0;font-size:17px;color:var(--soft);line-height:1.6}
+footer{text-align:center;padding-top:36px;margin-top:70px;border-top:1px solid var(--deep);color:var(--soft);font-style:italic;font-size:17px}
+@media(max-width:600px){body{font-size:18px}.container{padding-block:40px 70px;padding-inline:4px}h2{font-size:29px}.toc{padding:20px 22px}}
+p:last-child{margin-bottom:0}
+</style>
+</head><body>
+<div class="container">
+<header>
+<div class="eyebrow">The first seven years</div>
+<h1>Illustration</h1>
+</header>
+
+<nav class="toc"><div class="toc-title">On this page</div><ol>
+<li><a href="#why">Why illustrations matter</a></li>
+<li><a href="#imagination">Nourishing the imagination</a></li>
+<li><a href="#beskow">The golden age and Elsa Beskow</a></li>
+<li><a href="#potter">Beatrix Potter</a></li>
+<li><a href="#color">Color as a living expression</a></li>
+<li><a href="#suitable">The most suitable illustration</a></li>
+<li><a href="#modern">Modern illustrations</a></li>
+<li><a href="#beauty">Beauty as a developmental need</a></li>
+<li><a href="#research">Throughout my research</a></li>
+</ol></nav>
+
+<section id="why">
+<h2><span class="roman">I.</span>Why illustrations matter</h2>
+<p>In the first seven years, illustrations matter as they are a child's first pathway to literacy through story. Before children can read written words they absorb ideas and meanings through images, stories and their inner imagination. This places an importance on how children's illustrations are created as they are an essential means for children to have their first experiences with art and literacy.</p>
+</section>
+
+<section id="imagination">
+<h2><span class="roman">II.</span>Nourishing the imagination</h2>
+<p>Thoughtfully created illustrations encourage children to create those rich inner imagery foundations as well as providing a language experience. Illustrations should nourish the child's imagination through beauty, warmth, inviting colors, reverence and wonder. I chose this topic because illustrations play an important role in helping children form and interpret their own inner imaginative world. It is essential that these images are created in a warm and nurturing way, with carefully considered choices in colour, tone, gesture, and body language so they can gently support the children’s developing imagination and the higher senses. This has become increasingly harder to see in today’s visual culture, where so much is fast-paced, commercialised, and overstimulating. I have observed how strongly children respond to illustrations in both books and everyday visual material, and how these images influence their engagement with stories and their developing literacy.</p>
+</section>
+
+<section id="beskow">
+<h2><span class="roman">III.</span>The golden age and Elsa Beskow</h2>
+<p>This has brought my attention to the golden age of children's illustration which many of the illustrations are used till this day. One artist from this era whose work remains widely recognized is Elsa Beskow. Her illustrations are soft, warm and enchanting. She is known for her gentle color palette and human figures placed in harmonious relationships with natural landscapes, animals and plants. Her illustrations actively participate in a storytelling process which helps children create a visual language perception. In the book ‘The Sun Egg’ she creates a new perspective between the small inhabitants of a forest to the big ripe orange thus showing the child a unique view of a day to day food item. In great detail she contrasts a mushroom with an acorn fairy, a lily pad and a sullen frog, a boy in a carriage drawn by squirrels. The natural themes are depicted in great detail and give the child a good exact look of the very characteristics of the natural world.</p>
+</section>
+
+<section id="potter">
+<h2><span class="roman">IV.</span>Beatrix Potter</h2>
+<p>A comparable figure from the golden age of Illustrations is Beatrix Potter whose work continues to be widely used. She illustrates visuals for children that feel both real and imaginative at the same time. Potter's visual language is grounded in the natural world and anthropomorphised characters, such as animals that are guided to have human emotions, behaviors and social interactions supporting early visual interpretation and imaginative development that balance each other in realism and imagination. Beatrix Potter was known to check every little detail of her illustrations at the printer and would not settle for a generic or cheaper color, but fight for a certain shade of blue, for example the dress of the rabbit.</p>
+</section>
+
+<section id="color">
+<h2><span class="roman">V.</span>Color as a living expression</h2>
+<p>Both artists allowed children engaging with their work to actively participate in the aesthetic process where color becomes a direct experience. This understanding of color as a living expression rather than a fixed material can be observed in both their illustrations as an atmospheric presence where the hue and tone work together to express feelings, moods, gestures, growth, seasonal life and more, allowing the visual world to communicate and extend beyond literal perception. The visual softness and accuracy which is often seen in early childhood illustrations encourages a calm engagement for the young, pure and innocent soul of the child. Without the harsh, damaging and grossly grotesque or caricaturistic distortion of nature the child's observation and indirectly the capacity for description will develop unhindered. This is what Steiner meant when he suggested that when young children learn through imitation, the environmental atmosphere and sensory experience when they are presented in their visual surroundings can support the development of healthy perception, imagination and inner stability.</p>
+</section>
+
+<section id="suitable">
+<h2><span class="roman">VI.</span>The most suitable illustration</h2>
+<p>From this perspective the most suitable form of illustration for children is when they can be presented in a harmonious, naturalistic visual aspect combining realism with an intentional color palette. Such illustrations foster a balanced, grounding, healing and therapeutic visual experience, allowing the child to actively engage and through the imagery recognize and verbally define its own natural surroundings.</p>
+</section>
+
+<section id="modern">
+<h2><span class="roman">VII.</span>Modern illustrations</h2>
+<p>See in contrast to the modern illustrations which get simplified and are using generic bright and flashy colors. The images are often encapsulated in lines and black borders making the visual bland and one-dimensional. The emotional expressions are sign-like, generic and closer to emojis, rather than realistic and individual. There is no imagery for the child to grow their imagination, everything is already depicted.</p>
+</section>
+
+<section id="beauty">
+<h2><span class="roman">VIII.</span>Beauty as a developmental need</h2>
+<p>Elsa Beskow and Beatrix Potter’s art can be seen as essential examples of why visual beauty, atmosphere and subtle variations of a visual may be understood as a developmental need in children's illustrations. Beauty becomes a formative force that supports the children's emotional balance, imagination and relationship to the world. When illustrations are created in a constant, harmonious, warm and wondrous way, they do not merely depict narrative content but actively encourage the child to think in an imaginative developmental way. Within this perspective educators can acknowledge that beauty is not decorative but also lays the foundation of observation and therefore thinking which is eventually expressed through speech.</p>
+</section>
+
+<section id="research">
+<h2><span class="roman">IX.</span>Throughout my research</h2>
+<p>Throughout my research it has been demonstrated over and over again how color, atmosphere and form shapes perception. This aesthetic imagery in effect influences visual and verbal language development. Therefore beauty is not only an external aesthetic element of storytelling, but a necessity in the early childhood realm. The child develops their astral form through the preciseness of the art of imagination and is able to develop their own soul, emotion and feeling. This generates the foundation to inner emotional stability, independence and confidence in their own thought process.</p>
+</section>
+
+</div>
+</body></html>

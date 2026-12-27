@@ -406,32 +406,32 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
         layout
         className={`group cursor-pointer transition-all duration-300 border ${
           isFeatured
-            ? 'border-2 border-[#d4a84b] bg-gradient-to-br from-[#fffdf5] to-[#fdf6e3] shadow-[0_8px_30px_rgba(212,168,75,0.2)] scale-[1.05] sm:scale-[1.08]'
-            : 'border-border bg-white/50 hover:border-sage/30 scale-100'
+            ? 'border-2 border-[#d4a84b] bg-gradient-to-br from-cream via-cream-soft to-beige shadow-[0_8px_30px_rgba(212,168,75,0.2)] scale-[1.05] sm:scale-[1.08]'
+            : 'border-border bg-cream/50 hover:border-sage/30 scale-100'
         }`}
         onClick={() => setSelectedMentor(mentor)}
       >
         <div className={`flex gap-5 ${isFeatured ? 'p-6 sm:p-7' : 'p-5'}`}>
-        <div className={`${isFeatured ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-20 h-20'} shrink-0 rounded-[20px] overflow-hidden border border-border shadow-inner bg-white`}>
+        <div className={`${isFeatured ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-20 h-20'} shrink-0 rounded-[20px] overflow-hidden border border-border shadow-inner bg-cream`}>
           {mentor.status === 'Unclaimed' ? (
-            <svg viewBox="0 0 100 100" className="w-full h-full bg-[#fdfaf2] p-1.5 text-sage">
-              <defs><radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#f7f9f5" /><stop offset="50%" stopColor="#eaf2e3" stopOpacity="0.8" /><stop offset="100%" stopColor="#dcecd0" stopOpacity="0.1" /></radialGradient></defs>
+            <svg viewBox="0 0 100 100" className="w-full h-full bg-cream-soft p-1.5 text-sage">
+              <defs><radialGradient id="wg" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#fdfbf7" /><stop offset="50%" stopColor="#f2ece4" stopOpacity="0.8" /><stop offset="100%" stopColor="#e7dccb" stopOpacity="0.1" /></radialGradient></defs>
               <circle cx="50" cy="50" r="40" fill="url(#wg)" />
-              <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#7a8c6e" strokeWidth="2.5" />
-              <circle cx="50" cy="48" r="6" fill="#7a8c6e" />
+              <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#8b6f52" strokeWidth="2.5" />
+              <circle cx="50" cy="48" r="6" fill="#8b6f52" />
             </svg>
           ) : mentor.status === 'Pending' || !mentor.subscriptionActive ? (
-            <svg viewBox="0 0 100 100" className="w-full h-full bg-[#fdfaf2] p-1.5 text-sage" aria-hidden="true">
+            <svg viewBox="0 0 100 100" className="w-full h-full bg-cream-soft p-1.5 text-sage" aria-hidden="true">
               <defs>
                 <radialGradient id="waterGrad2" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#f7f9f5" stopOpacity="1" />
-                  <stop offset="50%" stopColor="#eaf2e3" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#dcecd0" stopOpacity="0.1" />
+                  <stop offset="0%" stopColor="#fdfbf7" stopOpacity="1" />
+                  <stop offset="50%" stopColor="#f2ece4" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#e7dccb" stopOpacity="0.1" />
                 </radialGradient>
               </defs>
               <circle cx="50" cy="50" r="40" fill="url(#waterGrad2)" />
-              <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#7a8c6e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              <circle cx="50" cy="48" r="6" fill="#7a8c6e" />
+              <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#8b6f52" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <circle cx="50" cy="48" r="6" fill="#8b6f52" />
             </svg>
           ) : (
             <img src={mentor.photoUrl} alt={mentor.name} className="w-full h-full object-cover" />
@@ -443,30 +443,30 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className={`font-serif text-ink font-semibold truncate ${isFeatured ? 'text-xl' : 'text-lg'}`}>{mentor.name}</h3>
                 {isFeatured && (
-                  <span className="px-2 py-0.5 bg-gradient-to-r from-[#d4a84b] to-[#f0d080] text-white text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm flex items-center gap-1">
+                  <span className="px-2 py-0.5 bg-beige-deep text-earth-strong border border-gold/40 text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm flex items-center gap-1">
                     ⭐ Featured Guide
                   </span>
                 )}
-                {mentor.status === 'Verified' && <span className="px-2 py-0.5 bg-green-600 text-white text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm">Verified</span>}
-                {mentor.status === 'Pending' && <span className="px-2 py-0.5 bg-amber-500 text-white text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm">Pending</span>}
-                {mentor.status === 'Unclaimed' && !mentor.featuredActive && <span className="px-2 py-0.5 bg-slate-400 text-white text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm">Unclaimed</span>}
+                {mentor.status === 'Verified' && <span className="px-2 py-0.5 bg-beige text-[#3a6b3e] border border-[#3a6b3e]/30 text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm">Verified</span>}
+                {mentor.status === 'Pending' && <span className="px-2 py-0.5 bg-beige text-earth-strong border border-gold/40 text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm">Pending</span>}
+                {mentor.status === 'Unclaimed' && !mentor.featuredActive && <span className="px-2 py-0.5 bg-beige-deep text-ink-soft border border-border text-[9px] font-bold rounded-full uppercase tracking-widest shadow-sm">Unclaimed</span>}
               </div>
               <p className={`text-ink-soft mt-0.5 ${isFeatured ? 'text-sm' : 'text-xs'}`}><MapPin size={isFeatured ? 12 : 10} className="inline" /> {mentor.location} • {mentor.gradeLevel}</p>
             </div>
             <button onClick={(e) => { e.stopPropagation(); toggleShortlist(mentor.id); }}
-              className="shrink-0 p-1.5 rounded-full hover:bg-sage-pale/50 transition-colors cursor-pointer border-none bg-transparent group/shortlist" title={isShortlisted ? 'Saved in My Path — click to remove' : 'Save to My Path — build your shortlist'}>
-              {isShortlisted ? <BookmarkCheck size={16} className="text-[#d4a84b]" /> : <Bookmark size={16} className="text-ink-soft/40 hover:text-[#d4a84b]" />}
+              className="shrink-0 p-1.5 rounded-full hover:bg-beige/60 transition-colors cursor-pointer border-none bg-transparent group/shortlist" title={isShortlisted ? 'Saved in My Path — click to remove' : 'Save to My Path — build your shortlist'}>
+              {isShortlisted ? <BookmarkCheck size={16} className="text-gold-strong" /> : <Bookmark size={16} className="text-ink-soft/80 hover:text-gold-strong" />}
             </button>
           </div>
-          <p className={`text-ink-soft/70 mt-1 line-clamp-2 italic ${isFeatured ? 'text-sm' : 'text-xs'}`}>"{mentor.bio}"</p>
+          <p className={`text-ink-soft/80 mt-1 line-clamp-2 italic ${isFeatured ? 'text-sm' : 'text-xs'}`}>"{mentor.bio}"</p>
           {mentor.credentialSummary && (
-            <p className={`text-ink-soft/50 mt-1 ${isFeatured ? 'text-xs' : 'text-[10px]'}`}>&#127891; {mentor.credentialSummary}</p>
+            <p className={`text-ink-soft/80 mt-1 ${isFeatured ? 'text-xs' : 'text-[10px]'}`}>&#127891; {mentor.credentialSummary}</p>
           )}
           <div className="flex flex-wrap gap-1 mt-2">
             {mentor.specialties.slice(0, isFeatured ? 4 : 3).map(s => (
-              <span key={s} className={`px-2 py-0.5 bg-white/50 text-sage font-bold rounded-full border border-border uppercase tracking-tight ${isFeatured ? 'text-[10px]' : 'text-[9px]'}`}>{s}</span>
+              <span key={s} className={`px-2 py-0.5 bg-cream/50 text-sage font-bold rounded-full border border-border uppercase tracking-tight ${isFeatured ? 'text-[10px]' : 'text-[9px]'}`}>{s}</span>
             ))}
-            {mentor.specialties.length > (isFeatured ? 4 : 3) && <span className={`text-ink-soft/50 ${isFeatured ? 'text-[10px]' : 'text-[9px]'}`}>+{mentor.specialties.length - (isFeatured ? 4 : 3)}</span>}
+            {mentor.specialties.length > (isFeatured ? 4 : 3) && <span className={`text-ink-soft/80 ${isFeatured ? 'text-[10px]' : 'text-[9px]'}`}>+{mentor.specialties.length - (isFeatured ? 4 : 3)}</span>}
           </div>
         </div>
         </div>
@@ -480,9 +480,9 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
   }
 
   return (
-    <div className="flex flex-col h-full bg-white/10">
+    <div className="flex flex-col h-full bg-cream/40">
       {/* Tab Bar */}
-      <div className="px-4 pt-4 pb-0 border-b border-border bg-white/40">
+      <div className="px-4 pt-4 pb-0 border-b border-border bg-cream/60">
         <div className="flex items-center justify-between mb-3">
           <h1 className="text-xl font-serif text-ink font-semibold">Find a Mentor</h1>
           <p className="text-xs text-ink-soft italic">{filteredMentors.length} public profiles available</p>
@@ -496,7 +496,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
           ].map(tab => (
             <button key={tab.id} onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-1.5 px-3 py-2 text-xs font-bold uppercase tracking-wider rounded-t-lg transition-all cursor-pointer border-none ${
-                activeTab === tab.id ? 'bg-white text-sage border-b-2 border-sage shadow-sm' : 'bg-transparent text-ink-soft hover:text-sage hover:bg-white/50'
+                activeTab === tab.id ? 'bg-cream text-[#3a6b3e] border-b-2 border-[#3a6b3e] shadow-sm' : 'bg-transparent text-ink-soft hover:text-[#3a6b3e] hover:bg-cream-soft'
               }`}>
               <tab.icon size={14} /> {tab.label}
             </button>
@@ -508,43 +508,43 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
       {activeTab === 'find' && (
         <div className="flex flex-col h-full overflow-hidden">
           {/* Search + Filters */}
-          <div className="px-4 py-3 border-b border-border bg-white/20 space-y-3 shrink-0">
+          <div className="px-4 py-3 border-b border-border bg-cream/40 space-y-3 shrink-0">
             <div className="relative">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-sage" />
               <input type="text" value={findSearch} onChange={e => setFindSearch(e.target.value)}
                 placeholder="Search by name, specialty, location, or topic"
-                className="w-full pl-8 pr-3 py-1.5 bg-white border border-border rounded-full outline-none focus:border-sage focus:ring-2 focus:ring-sage/10 transition-all text-sm text-ink placeholder-ink-soft/60" />
+                className="w-full pl-8 pr-3 py-1.5 bg-cream border border-border rounded-full outline-none focus:border-sage focus:ring-2 focus:ring-sage/10 transition-all text-sm text-ink placeholder-ink-soft/80" />
               {findSearch && <button onClick={() => setFindSearch('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink cursor-pointer bg-transparent border-none"><X size={12} /></button>}
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <select value={stageFilter} onChange={e => setStageFilter(e.target.value)}
-                className="px-2 py-1.5 text-xs bg-white border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
+                className="px-2 py-1.5 text-xs bg-cream border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
                 {STAGE_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
               <select value={specialtyFilter} onChange={e => setSpecialtyFilter(e.target.value)}
-                className="px-2 py-1.5 text-xs bg-white border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
+                className="px-2 py-1.5 text-xs bg-cream border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
                 {SPECIALTY_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
               <select value={locationFilter} onChange={e => setLocationFilter(e.target.value)}
-                className="px-2 py-1.5 text-xs bg-white border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
+                className="px-2 py-1.5 text-xs bg-cream border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
                 {LOCATION_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
               <select value={countryFilter} onChange={e => setCountryFilter(e.target.value)}
-                className="px-2 py-1.5 text-xs bg-white border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
+                className="px-2 py-1.5 text-xs bg-cream border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
                 {getCountryOptions(allMentors).map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
               <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)}
-                className="px-2 py-1.5 text-xs bg-white border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
+                className="px-2 py-1.5 text-xs bg-cream border border-border rounded-lg outline-none focus:border-sage text-ink cursor-pointer">
                 {STATUS_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="text-[10px] font-bold uppercase tracking-wider text-ink-soft">View</span>
-                <button onClick={() => setViewMode('list')} className={`p-1 rounded cursor-pointer border-none ${viewMode === 'list' ? 'bg-sage text-white' : 'bg-white/50 text-ink-soft hover:text-sage'}`}><List size={14} /></button>
-                <button onClick={() => setViewMode('grid')} className={`p-1 rounded cursor-pointer border-none ${viewMode === 'grid' ? 'bg-sage text-white' : 'bg-white/50 text-ink-soft hover:text-sage'}`}><LayoutGrid size={14} /></button>
+                <button onClick={() => setViewMode('list')} className={`p-1 rounded cursor-pointer border-none ${viewMode === 'list' ? 'bg-sage-strong text-white' : 'bg-cream-soft text-ink-soft hover:text-[#3a6b3e]'}`}><List size={14} /></button>
+                <button onClick={() => setViewMode('grid')} className={`p-1 rounded cursor-pointer border-none ${viewMode === 'grid' ? 'bg-sage-strong text-white' : 'bg-cream-soft text-ink-soft hover:text-[#3a6b3e]'}`}><LayoutGrid size={14} /></button>
               </div>
-              <span className="text-[10px] text-ink-soft/70">{filteredMentors.length} result{filteredMentors.length !== 1 ? 's' : ''}</span>
+              <span className="text-[10px] text-ink-soft/80">{filteredMentors.length} result{filteredMentors.length !== 1 ? 's' : ''}</span>
             </div>
           </div>
 
@@ -553,12 +553,12 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {recommendedTags.length > 0 && (
               <div className="px-4 pt-3 flex flex-wrap items-center gap-2">
                 {recommendedTags.map(tag => (
-                  <span key={tag} className="inline-flex items-center gap-1.5 px-3 py-1 bg-sage-pale text-sage text-[10px] rounded-full uppercase tracking-widest font-bold">
+                  <span key={tag} className="inline-flex items-center gap-1.5 px-3 py-1 bg-beige text-[#3a6b3e] border border-border text-[10px] rounded-full uppercase tracking-widest font-bold">
                     {tag}
-                    <button onClick={() => onRemoveTag?.(tag)} className="hover:text-ink cursor-pointer bg-transparent border-none text-sage/60 p-0"><X size={10} /></button>
+                    <button onClick={() => onRemoveTag?.(tag)} className="hover:text-ink cursor-pointer bg-transparent border-none text-sage p-0"><X size={10} /></button>
                   </span>
                 ))}
-                <button onClick={() => onClearTags?.()} className="text-[10px] font-bold text-sage hover:text-earth uppercase tracking-wider cursor-pointer border-none bg-transparent">Clear all</button>
+                <button onClick={() => onClearTags?.()} className="text-[10px] font-bold text-sage hover:text-earth-strong uppercase tracking-wider cursor-pointer border-none bg-transparent">Clear all</button>
               </div>
             )}
             <div className={`p-4 ${viewMode === 'grid' ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'space-y-4'}`}>
@@ -576,16 +576,16 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
               <div className="flex flex-col items-center gap-3 pb-6 px-4">
                 <div className="flex items-center gap-3">
                   <button onClick={() => setFindPage(p => Math.max(0, p - 1))} disabled={findPage === 0}
-                    className="rounded-full px-4 py-1.5 bg-white border border-border text-sm font-medium hover:bg-sage-pale transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer">
+                    className="rounded-full px-4 py-1.5 bg-cream border border-border text-sm font-medium hover:bg-beige transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer">
                     <ChevronLeft size={14} /> Previous
                   </button>
                   <span className="text-sm text-ink-soft font-medium">Page {findPage + 1} of {totalPages}</span>
                   <button onClick={() => setFindPage(p => Math.min(totalPages - 1, p + 1))} disabled={findPage >= totalPages - 1}
-                    className="rounded-full px-4 py-1.5 bg-white border border-border text-sm font-medium hover:bg-sage-pale transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer">
+                    className="rounded-full px-4 py-1.5 bg-cream border border-border text-sm font-medium hover:bg-beige transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 cursor-pointer">
                     Next <ChevronRight size={14} />
                   </button>
                 </div>
-                <p className="text-xs text-ink-soft/70">Showing {findPage * PAGE_SIZE + 1}-{Math.min((findPage + 1) * PAGE_SIZE, filteredMentors.length)} of {filteredMentors.length} mentors</p>
+                <p className="text-xs text-ink-soft/80">Showing {findPage * PAGE_SIZE + 1}-{Math.min((findPage + 1) * PAGE_SIZE, filteredMentors.length)} of {filteredMentors.length} mentors</p>
               </div>
             )}
           </div>
@@ -603,7 +603,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
               {/* Progress Bar */}
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex-1 h-2 bg-border rounded-full overflow-hidden">
-                  <div className="h-full bg-sage rounded-full transition-all duration-500" style={{ width: `${progressPct}%` }} />
+                  <div className="h-full bg-sage-strong rounded-full transition-all duration-500" style={{ width: `${progressPct}%` }} />
                 </div>
                 <span className="text-xs font-bold text-sage uppercase tracking-wider whitespace-nowrap">Step {guidedStep + 1} of {GUIDED_STEPS.length}</span>
               </div>
@@ -620,13 +620,13 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                       return (
                         <button key={opt.id} onClick={() => toggleGuidedOption(opt.id, opt.group)}
                           className={`flex items-center gap-3 p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                            isSelected ? 'bg-sage-pale/30 border-sage shadow-sm' : 'bg-white border-border hover:border-sage/30 hover:bg-sage-pale/10'
+                            isSelected ? 'bg-beige/60 border-earth shadow-sm' : 'bg-cream border-border hover:border-earth/30 hover:bg-beige/40'
                           }`}>
-                          <div className={`p-2 rounded-lg ${isSelected ? 'bg-sage text-white' : 'bg-sage-pale/50 text-sage'}`}>
+                          <div className={`p-2 rounded-lg ${isSelected ? 'bg-sage-strong text-white' : 'bg-beige text-[#3a6b3e]'}`}>
                             <Icon size={16} />
                           </div>
                           <span className="text-sm font-medium text-ink">{opt.label}</span>
-                          {isSelected && <Check size={14} className="ml-auto text-sage shrink-0" />}
+                          {isSelected && <Check size={14} className="ml-auto text-[#3a6b3e] shrink-0" />}
                         </button>
                       );
                     })}
@@ -635,7 +635,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
               </AnimatePresence>
 
               <button onClick={handleGuidedContinue} disabled={stepSelections.length === 0}
-                className="mt-6 w-full py-3 bg-gradient-to-r from-sage to-sage-light text-white text-sm font-bold rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer border-none">
+                className="mt-6 w-full py-3 bg-sage-strong text-white text-sm font-bold rounded-xl transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer border-none">
                 {isLastStep ? 'See Recommendations' : 'Continue'}
               </button>
             </div>
@@ -643,7 +643,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             <div className="max-w-xl mx-auto">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-serif text-ink font-semibold">Your Guided Matches</h2>
-                <button onClick={resetGuided} className="text-xs font-bold text-sage hover:text-earth uppercase tracking-wider cursor-pointer border-none bg-transparent">Start Over</button>
+                <button onClick={resetGuided} className="text-xs font-bold text-sage hover:text-earth-strong uppercase tracking-wider cursor-pointer border-none bg-transparent">Start Over</button>
               </div>
               {guidedResults.length > 0 ? (
                 <div className="space-y-3">
@@ -670,7 +670,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             <h2 className="text-lg font-serif text-ink font-semibold mb-1">My Path</h2>
             <p className="text-xs text-ink-soft italic mb-6">Organize your shortlisted mentors, selected resources, and seasonal rhythm.</p>
 
-            <div className="p-4 bg-amber-50/50 border border-amber-200/50 rounded-xl mb-6">
+            <div className="p-4 bg-beige/70 border border-border rounded-xl mb-6">
               <p className="text-xs text-[#7a4f1a] leading-relaxed"><strong>Your practical plan.</strong> Stored only in this browser. Nothing in this plan is stored permanently.</p>
             </div>
 
@@ -680,7 +680,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                 <p className="text-sage italic font-serif text-base">Your path is ready to take shape</p>
                 <p className="text-xs text-ink-soft">Shortlist mentors, add practical resources, and choose a seasonal rhythm to build a plan.</p>
                 <button onClick={() => setActiveTab('find')}
-                  className="px-5 py-2 bg-sage text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all cursor-pointer border-none inline-flex items-center gap-2">
+                  className="px-5 py-2 bg-sage-strong text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all cursor-pointer border-none inline-flex items-center gap-2">
                   <Search size={14} /> Find a Mentor
                 </button>
               </div>
@@ -690,7 +690,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                 {visibleMentors.filter(m => shortlistedIds.includes(m.id)).map(m => renderMentorCard(m, 0))}
                 <div className="text-center pt-4">
                   <button onClick={() => setActiveTab('find')}
-                    className="px-5 py-2 bg-sage text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all cursor-pointer border-none inline-flex items-center gap-2">
+                    className="px-5 py-2 bg-sage-strong text-white text-sm font-bold rounded-xl hover:opacity-90 transition-all cursor-pointer border-none inline-flex items-center gap-2">
                     <Search size={14} /> Find more mentors
                   </button>
                 </div>
@@ -706,17 +706,17 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
           <div className="max-w-xl mx-auto">
             <h2 className="text-lg font-serif text-ink font-semibold">Insights</h2>
             <p className="text-xs text-ink-soft italic mb-4">Review public directory coverage and data quality across the connected tables.</p>
-            <p className="text-[10px] text-ink-soft/60 mb-5">Aggregates use public mentor profiles and non-sensitive resource fields only.</p>
+            <p className="text-[10px] text-ink-soft/80 mb-5">Aggregates use public mentor profiles and non-sensitive resource fields only.</p>
 
             {/* Export CSV */}
-            <div className="mb-6 rounded-2xl border border-sage/30 bg-white/60 p-5">
+            <div className="mb-6 rounded-2xl border border-sage/30 bg-cream/60 p-5">
               <div className="flex items-center gap-2 mb-1">
                 <Database size={16} className="text-sage" />
                 <h3 className="text-sm font-bold text-ink uppercase tracking-wider">Export CSV</h3>
               </div>
               <p className="text-xs text-ink-soft italic mb-4">Download contact details and membership status for everyone in the database.</p>
               <div className="flex flex-wrap items-center gap-3">
-                <div className="flex rounded-xl bg-sage-pale/40 p-1 gap-1">
+                <div className="flex rounded-xl bg-beige/60 p-1 gap-1">
                   {[
                     { id: 'mentors' as const, label: 'Mentors' },
                     { id: 'accounts' as const, label: 'Users & Parents' },
@@ -724,28 +724,28 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                   ].map(opt => (
                     <button key={opt.id} onClick={() => setExportType(opt.id)}
                       className={`px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer border-none ${
-                        exportType === opt.id ? 'bg-sage text-white shadow-sm' : 'text-ink-soft hover:text-sage'
+                        exportType === opt.id ? 'bg-sage-strong text-white shadow-sm' : 'text-ink-soft hover:text-sage'
                       }`}>
                       {opt.label}
                     </button>
                   ))}
                 </div>
                 <button onClick={handleExportCsv} disabled={exporting}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-sage text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-none">
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-sage-strong text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer border-none">
                   {exporting ? <Loader2 size={14} className="animate-spin" /> : <Download size={14} />}
                   {exporting ? 'Preparing...' : 'Download CSV'}
                 </button>
               </div>
-              <p className="text-[10px] text-ink-soft/60 mt-3">Mentors: name, contact, specialty, claim status, membership & billing tier. Users & Parents: email, display name, roles, billing status, account status.</p>
+              <p className="text-[10px] text-ink-soft/80 mt-3">Mentors: name, contact, specialty, claim status, membership & billing tier. Users & Parents: email, display name, roles, billing status, account status.</p>
             </div>
 
             {/* Stats Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
               {[
-                { value: insights.pub.length, label: 'Public mentors', colour: 'bg-sage/10 text-sage' },
-                { value: insights.verified.length, label: 'Verified profiles', colour: 'bg-[#e8f4e8] text-[#2d7a2d]' },
-                { value: resourceStats.total, label: 'Titled resources', colour: 'bg-[#dce8f5] text-[#2c4a6e]' },
-                { value: resourceStats.free, label: 'Free resources', colour: 'bg-[#fdf0d0] text-[#7a4f1a]' },
+                { value: insights.pub.length, label: 'Public mentors', colour: 'bg-cream-soft text-[#3a6b3e] border border-border' },
+                { value: insights.verified.length, label: 'Verified profiles', colour: 'bg-beige text-[#3a6b3e] border border-border' },
+                { value: resourceStats.total, label: 'Titled resources', colour: 'bg-cream text-[#2c4a6e] border border-border' },
+                { value: resourceStats.free, label: 'Free resources', colour: 'bg-beige-deep/60 text-[#7a4f1a] border border-border' },
               ].map((stat, i) => (
                 <div key={i} className={`rounded-xl p-4 text-center ${stat.colour}`}>
                   <p className="text-2xl font-bold">{stat.value}</p>
@@ -757,11 +757,11 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {/* Profile Status */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3">Mentor profile status</h3>
-              <p className="text-[10px] text-ink-soft/60 mb-2">Public profiles by connected claim status</p>
+              <p className="text-[10px] text-ink-soft/80 mb-2">Public profiles by connected claim status</p>
               {[
-                { label: 'Unclaimed', count: insights.unclaimed.length, colour: 'bg-earth-pale text-earth' },
-                { label: 'Verified', count: insights.verified.length, colour: 'bg-[#e8f4e8] text-[#2d7a2d]' },
-                { label: 'Pending', count: insights.pending.length, colour: 'bg-[#fdf0d0] text-[#7a4f1a]' },
+                { label: 'Unclaimed', count: insights.unclaimed.length, colour: 'bg-earth-pale text-earth-strong' },
+                { label: 'Verified', count: insights.verified.length, colour: 'bg-beige text-[#3a6b3e]' },
+                { label: 'Pending', count: insights.pending.length, colour: 'bg-beige-deep/60 text-[#7a4f1a]' },
               ].map(item => {
                 const maxCount = Math.max(insights.unclaimed.length, insights.verified.length, insights.pending.length, 1);
                 const pct = (item.count / maxCount) * 100;
@@ -780,7 +780,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {/* Developmental Stage */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3">Developmental stage</h3>
-              <p className="text-[10px] text-ink-soft/60 mb-2">Public mentor coverage by learner stage</p>
+              <p className="text-[10px] text-ink-soft/80 mb-2">Public mentor coverage by learner stage</p>
               {insights.stageCounts.map(item => {
                 const maxCount = Math.max(...insights.stageCounts.map(s => s.count), 1);
                 const pct = (item.count / maxCount) * 100;
@@ -788,7 +788,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                   <div key={item.label} className="flex items-center gap-3 mb-2">
                     <span className="text-xs text-ink-soft flex-1 truncate">{item.label}</span>
                     <div className="flex-1 h-4 bg-border/30 rounded-full overflow-hidden">
-                      <div className="h-full rounded-full bg-sage/40" style={{ width: `${pct}%`, minWidth: item.count > 0 ? '12px' : '0' }} />
+                      <div className="h-full rounded-full bg-earth-light/70" style={{ width: `${pct}%`, minWidth: item.count > 0 ? '12px' : '0' }} />
                     </div>
                     <span className="text-xs font-bold text-ink w-8 text-right">{item.count}</span>
                   </div>
@@ -799,7 +799,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {/* Location Coverage */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3">Location coverage</h3>
-              <p className="text-[10px] text-ink-soft/60 mb-2">Public mentor profiles grouped into regions</p>
+              <p className="text-[10px] text-ink-soft/80 mb-2">Public mentor profiles grouped into regions</p>
               {insights.regionCounts.filter(r => r.count > 0).map(item => {
                 const maxCount = Math.max(...insights.regionCounts.map(r => r.count), 1);
                 const pct = (item.count / maxCount) * 100;
@@ -807,7 +807,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                   <div key={item.label} className="flex items-center gap-3 mb-2">
                     <span className="text-xs text-ink-soft flex-1 truncate">{item.label}</span>
                     <div className="flex-1 h-4 bg-border/30 rounded-full overflow-hidden">
-                      <div className="h-full rounded-full bg-[#b0c4d8]" style={{ width: `${pct}%`, minWidth: item.count > 0 ? '12px' : '0' }} />
+                      <div className="h-full rounded-full bg-earth-light" style={{ width: `${pct}%`, minWidth: item.count > 0 ? '12px' : '0' }} />
                     </div>
                     <span className="text-xs font-bold text-ink w-8 text-right">{item.count}</span>
                   </div>
@@ -818,7 +818,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {/* Resource Categories */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3">Resource categories</h3>
-              <p className="text-[10px] text-ink-soft/60 mb-2">Titled resources by connected category</p>
+              <p className="text-[10px] text-ink-soft/80 mb-2">Titled resources by connected category</p>
               {Object.entries(resourceStats.byCategory as Record<string, number>).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([cat, count]) => {
                 const vals = Object.values(resourceStats.byCategory as Record<string, number>);
                 const maxCount = Math.max(...vals, 1);
@@ -827,7 +827,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                   <div key={cat} className="flex items-center gap-3 mb-2">
                     <span className="text-xs text-ink-soft flex-1 truncate">{cat}</span>
                     <div className="flex-1 h-4 bg-border/30 rounded-full overflow-hidden">
-                      <div className="h-full rounded-full bg-[#d4a84b]/40" style={{ width: `${pct}%`, minWidth: count > 0 ? '12px' : '0' }} />
+                      <div className="h-full rounded-full bg-earth/50" style={{ width: `${pct}%`, minWidth: count > 0 ? '12px' : '0' }} />
                     </div>
                     <span className="text-xs font-bold text-ink w-8 text-right">{count}</span>
                   </div>
@@ -838,7 +838,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {/* Resource Grades */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3">Resource grades</h3>
-              <p className="text-[10px] text-ink-soft/60 mb-2">Titled resources grouped for comparison</p>
+              <p className="text-[10px] text-ink-soft/80 mb-2">Titled resources grouped for comparison</p>
               {Object.entries(resourceStats.byGrade as Record<string, number>).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([grade, count]) => {
                 const vals = Object.values(resourceStats.byGrade as Record<string, number>);
                 const maxCount = Math.max(...vals, 1);
@@ -847,7 +847,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                   <div key={grade} className="flex items-center gap-3 mb-2">
                     <span className="text-xs text-ink-soft flex-1 truncate">{grade}</span>
                     <div className="flex-1 h-4 bg-border/30 rounded-full overflow-hidden">
-                      <div className="h-full rounded-full bg-sage/30" style={{ width: `${pct}%`, minWidth: count > 0 ? '12px' : '0' }} />
+                      <div className="h-full rounded-full bg-earth-light/70" style={{ width: `${pct}%`, minWidth: count > 0 ? '12px' : '0' }} />
                     </div>
                     <span className="text-xs font-bold text-ink w-8 text-right">{count}</span>
                   </div>
@@ -858,7 +858,7 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
             {/* Data Quality Gaps */}
             <div className="mb-6">
               <h3 className="text-xs font-bold uppercase tracking-wider text-ink-soft mb-3">Visible data-quality gaps</h3>
-              <p className="text-[10px] text-ink-soft/60 mb-2">Blank, invalid, or placeholder values visible in product fields</p>
+              <p className="text-[10px] text-ink-soft/80 mb-2">Blank, invalid, or placeholder values visible in product fields</p>
               {[
                 { label: 'Mentors missing specialty', count: insights.missingSpecialty },
                 { label: 'Mentors missing developmental stage', count: insights.missingStage },
@@ -882,17 +882,17 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
       {/* ─── MENTOR DETAIL MODAL ─── */}
       {selectedMentor && (
         <div className="fixed inset-0 bg-ink/30 backdrop-blur-sm z-[100] overflow-y-auto py-10 px-4 flex justify-center items-start" onClick={() => setSelectedMentor(null)}>
-          <div className="bg-white border border-border rounded-[32px] max-w-lg w-full shadow-2xl flex flex-col my-auto" onClick={e => e.stopPropagation()}>
+          <div className="bg-cream border border-border rounded-[32px] max-w-lg w-full shadow-2xl flex flex-col my-auto" onClick={e => e.stopPropagation()}>
             <div className="p-8 border-b border-border">
               <div className="flex justify-between items-start">
                 <div className="flex gap-4">
-                  <div className="w-20 h-20 rounded-[20px] overflow-hidden border border-border shadow-inner shrink-0 bg-white">
+                  <div className="w-20 h-20 rounded-[20px] overflow-hidden border border-border shadow-inner shrink-0 bg-cream">
 {selectedMentor.status === 'Unclaimed' || selectedMentor.status === 'Pending' || !selectedMentor.subscriptionActive ? (
-                       <svg viewBox="0 0 100 100" className="w-full h-full bg-[#fdfaf2] p-1.5 text-sage">
-                         <defs><radialGradient id="wg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#f7f9f5" /><stop offset="50%" stopColor="#eaf2e3" stopOpacity="0.8" /><stop offset="100%" stopColor="#dcecd0" stopOpacity="0.1" /></radialGradient></defs>
+                       <svg viewBox="0 0 100 100" className="w-full h-full bg-cream-soft p-1.5 text-sage">
+                         <defs><radialGradient id="wg2" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#fdfbf7" /><stop offset="50%" stopColor="#f2ece4" stopOpacity="0.8" /><stop offset="100%" stopColor="#e7dccb" stopOpacity="0.1" /></radialGradient></defs>
                          <circle cx="50" cy="50" r="40" fill="url(#wg2)" />
-                         <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#7a8c6e" strokeWidth="2.5" />
-                         <circle cx="50" cy="48" r="6" fill="#7a8c6e" />
+                         <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#8b6f52" strokeWidth="2.5" />
+                         <circle cx="50" cy="48" r="6" fill="#8b6f52" />
                        </svg>
                      ) : (
                        <img src={selectedMentor.photoUrl} alt={selectedMentor.name} className="w-full h-full object-cover" />
@@ -903,25 +903,25 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                     <p className="text-xs text-ink-soft mt-1"><MapPin size={10} className="inline" /> {selectedMentor.location} • {selectedMentor.gradeLevel}</p>
                     <div className="flex items-center gap-2 mt-2">
                       {selectedMentor.status === 'Verified' ? (
-                        <span className="px-2 py-0.5 bg-green-600 text-white text-[10px] font-bold rounded-full uppercase tracking-widest shadow-sm">Verified Guide</span>
+                        <span className="px-2 py-0.5 bg-beige text-[#3a6b3e] border border-[#3a6b3e]/30 text-[10px] font-bold rounded-full uppercase tracking-widest shadow-sm">Verified Guide</span>
                       ) : selectedMentor.status === 'Pending' ? (
-                        <span className="px-2 py-0.5 bg-amber-500 text-white text-[10px] font-bold rounded-full uppercase tracking-widest shadow-sm">Pending</span>
+                        <span className="px-2 py-0.5 bg-beige text-earth-strong border border-gold/40 text-[10px] font-bold rounded-full uppercase tracking-widest shadow-sm">Pending</span>
                       ) : (
-                        <div className="flex gap-2"><span className="px-2 py-0.5 bg-slate-400 text-white text-[10px] font-bold rounded-full uppercase tracking-widest shadow-sm">Unclaimed</span></div>
+                        <div className="flex gap-2"><span className="px-2 py-0.5 bg-beige-deep text-ink-soft border border-border text-[10px] font-bold rounded-full uppercase tracking-widest shadow-sm">Unclaimed</span></div>
                       )}
                     </div>
                   </div>
                 </div>
                 <div className="flex items-center gap-1.5">
                   <button onClick={() => toggleShortlist(selectedMentor.id)}
-                    className="p-2 hover:bg-sage-pale/30 rounded-full transition-colors cursor-pointer border-none bg-transparent" title={shortlistedIds.includes(selectedMentor.id) ? 'Remove from shortlist' : 'Add to shortlist'}>
-                    {shortlistedIds.includes(selectedMentor.id) ? <BookmarkCheck size={16} className="text-[#d4a84b]" /> : <Bookmark size={16} className="text-ink-soft/40" />}
+                    className="p-2 hover:bg-beige/60 rounded-full transition-colors cursor-pointer border-none bg-transparent" title={shortlistedIds.includes(selectedMentor.id) ? 'Remove from shortlist' : 'Add to shortlist'}>
+                    {shortlistedIds.includes(selectedMentor.id) ? <BookmarkCheck size={16} className="text-gold-strong" /> : <Bookmark size={16} className="text-ink-soft/80" />}
                   </button>
                   <button onClick={() => { const url = `${window.location.origin}?id=${selectedMentor.id}#id=${selectedMentor.id}`; navigator.clipboard.writeText(url); showSuccess('Profile link copied to clipboard!'); }}
-                    className="p-2 hover:bg-sage-pale/30 rounded-full transition-colors cursor-pointer border-none bg-transparent text-ink-soft">
+                    className="p-2 hover:bg-beige/60 rounded-full transition-colors cursor-pointer border-none bg-transparent text-ink-soft">
                     <Share2 size={16} />
                   </button>
-                  <button onClick={() => setSelectedMentor(null)} className="p-2 hover:bg-sage-pale/30 rounded-full transition-colors cursor-pointer border-none bg-transparent text-ink-soft">
+                  <button onClick={() => setSelectedMentor(null)} className="p-2 hover:bg-beige/60 rounded-full transition-colors cursor-pointer border-none bg-transparent text-ink-soft">
                     <X size={18} />
                   </button>
                 </div>
@@ -932,11 +932,11 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                 <h4 className="text-xs font-bold uppercase tracking-widest text-sage mb-1">About the Guide</h4>
                 <p className="text-sm text-ink-soft leading-relaxed font-serif italic">"{selectedMentor.bio}"</p>
                 {selectedMentor.credentialSummary && (
-                  <p className="text-xs text-ink-soft/60 mt-2">&#127891; {selectedMentor.credentialSummary}</p>
+                  <p className="text-xs text-ink-soft/80 mt-2">&#127891; {selectedMentor.credentialSummary}</p>
                 )}
               </div>
               {selectedMentor.status !== 'Verified' && (
-                <div className="p-4 bg-amber-50/60 border border-amber-200/50 rounded-2xl space-y-3">
+                <div className="p-4 bg-beige/70 border border-border rounded-2xl space-y-3">
                   <p className="text-xs text-[#7a4f1a] leading-relaxed">This profile has not yet been claimed by the guide. If this is you, you can claim and edit this profile.</p>
                   <button onClick={() => {
                     const email = prompt(`Enter your email to claim the profile for ${selectedMentor.name}:`);
@@ -947,14 +947,14 @@ export function EnhancedDirectory({ recommendedTags, initialSelectedMentorId, on
                           .catch(() => alert("Claim failed. Please try again."));
                       });
                     }
-                  }} className="px-4 py-2 bg-sage text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all cursor-pointer border-none">Claim Profile</button>
+                  }} className="px-4 py-2 bg-sage-strong text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all cursor-pointer border-none">Claim Profile</button>
                 </div>
               )}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-widest text-sage mb-2">Resonance Areas</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedMentor.specialties.map(spec => (
-                    <span key={spec} className="px-3 py-1 bg-white/60 text-sage text-xs font-bold rounded-full border border-border uppercase tracking-tighter">{spec}</span>
+                    <span key={spec} className="px-3 py-1 bg-cream/60 text-sage text-xs font-bold rounded-full border border-border uppercase tracking-tighter">{spec}</span>
                   ))}
                 </div>
               </div>

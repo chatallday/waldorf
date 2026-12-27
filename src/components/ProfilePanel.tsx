@@ -49,6 +49,15 @@ import {
   updateSystemAdmin,
   SystemAdminUser
 } from '../services/workflowService';
+import {
+  DEFAULT_PRIVACY,
+  DEFAULT_TERMS,
+  DEFAULT_COOKIES,
+  DEFAULT_AFFILIATE_DISCLOSURE,
+  DEFAULT_ACCURACY_DISCLAIMER,
+  POLICY_STORAGE_KEYS,
+  readPolicyText,
+} from '../data/policyDefaults';
 
 // Helper to prettify mentor IDs to Names in the admin display
 function formatAlertDescription(description: string, mentors: Mentor[]) {
@@ -133,9 +142,11 @@ export function ProfilePanel() {
   }, []);
 
   // Policies Settings
-  const [adminPrivacyText, setAdminPrivacyText] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('SITE_POLICY_PRIVACY') || '' : ''));
-  const [adminTermsText, setAdminTermsText] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('SITE_POLICY_TERMS') || '' : ''));
-  const [adminCookiesText, setAdminCookiesText] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('SITE_POLICY_COOKIES') || '' : ''));
+  const [adminPrivacyText, setAdminPrivacyText] = useState(() => readPolicyText(POLICY_STORAGE_KEYS.privacy, DEFAULT_PRIVACY));
+  const [adminTermsText, setAdminTermsText] = useState(() => readPolicyText(POLICY_STORAGE_KEYS.terms, DEFAULT_TERMS));
+  const [adminCookiesText, setAdminCookiesText] = useState(() => readPolicyText(POLICY_STORAGE_KEYS.cookies, DEFAULT_COOKIES));
+  const [adminAffiliateText, setAdminAffiliateText] = useState(() => readPolicyText(POLICY_STORAGE_KEYS.affiliate, DEFAULT_AFFILIATE_DISCLOSURE));
+  const [adminAccuracyText, setAdminAccuracyText] = useState(() => readPolicyText(POLICY_STORAGE_KEYS.accuracy, DEFAULT_ACCURACY_DISCLAIMER));
   const [adminSponsorText, setAdminSponsorText] = useState(() => (typeof window !== 'undefined' ? localStorage.getItem('SITE_POLICY_SPONSOR') || '' : ''));
 
   // CSV Export state
@@ -168,22 +179,30 @@ export function ProfilePanel() {
   // Initialize defaults if empty on first loading
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      if (!localStorage.getItem('SITE_POLICY_PRIVACY')) {
+      if (!(localStorage.getItem('SITE_POLICY_PRIVACY') || '').trim()) {
         const txt = `Privacy Policy for The Waldorf Path\n\nLast updated: June 2026\n\nAt The Waldorf Path, we take the privacy of our directory guides and visitors seriously. \n\n1. Information We Collect\nWe collect email addresses only when profile claims or sponsor inquiries are initiated. This information is used solely to establish communication and verify identity.\n\n2. Messaging and Inquiries\nSeeker inquiry messages and contact logs are stored securely in our system. We do not sell, distribute, or share personal contact information with third parties.\n\n3. System Logs & Security\nAccess to the admin back-office is strictly password-protected. All credentials and configuration keys are stored in secure formats.\n\nIf you have questions about your listing data or wish to request removal, please contact the administrator.`;
         setAdminPrivacyText(txt);
         localStorage.setItem('SITE_POLICY_PRIVACY', txt);
       }
-      if (!localStorage.getItem('SITE_POLICY_TERMS')) {
+      if (!(localStorage.getItem('SITE_POLICY_TERMS') || '').trim()) {
         const txt = `Terms & Conditions for The Waldorf Path\n\nLast updated: June 2026\n\nBy claiming a profile or using this directory, you agree to:\n\n1. Directory Listings & Claiming\nProvide accurate, verified credentials when claiming guide profiles. Claiming profiles under false email addresses or unauthorized identities is strictly prohibited and subject to immediate removal.\n\n2. Acceptable Conduct\nRespect our members and avoid spamming or soliciting guides for commercial operations. All messages sent through guide contact forms must represent genuine parent-teacher or guidance inquiries.\n\n3. Subscriptions & Billing\nUpgrade packages (such as Featured profiles) and sponsorships are billed on recurring cycles. Simulation pathways do not represent final live billing agreements.\n\nNina's Back-office reserves the right to unpublish listings that violate Waldorf education values.`;
         setAdminTermsText(txt);
         localStorage.setItem('SITE_POLICY_TERMS', txt);
       }
-      if (!localStorage.getItem('SITE_POLICY_COOKIES')) {
+      if (!(localStorage.getItem('SITE_POLICY_COOKIES') || '').trim()) {
         const txt = `Cookies & Local Storage Policy\n\nLast updated: June 2026\n\nThe Waldorf Path uses essential local storage mechanisms to:\n\n1. Developer & Admin Settings\nSave custom API keys (Gemini and OpenAI) configurations locally within your browser. These keys are never transmitted to third parties except when making direct model invocation calls.\n\n2. Session States\nManage active claimant session data and keep track of active dashboard panel states.\n\n3. Settings Cache\nStore your customized policy texts and active sponsor items list.\n\nNo tracking or promotional profiling cookies are deployed.`;
         setAdminCookiesText(txt);
         localStorage.setItem('SITE_POLICY_COOKIES', txt);
       }
-      if (!localStorage.getItem('SITE_POLICY_SPONSOR')) {
+      if (!(localStorage.getItem(POLICY_STORAGE_KEYS.affiliate) || '').trim()) {
+        setAdminAffiliateText(DEFAULT_AFFILIATE_DISCLOSURE);
+        localStorage.setItem(POLICY_STORAGE_KEYS.affiliate, DEFAULT_AFFILIATE_DISCLOSURE);
+      }
+      if (!(localStorage.getItem(POLICY_STORAGE_KEYS.accuracy) || '').trim()) {
+        setAdminAccuracyText(DEFAULT_ACCURACY_DISCLAIMER);
+        localStorage.setItem(POLICY_STORAGE_KEYS.accuracy, DEFAULT_ACCURACY_DISCLAIMER);
+      }
+      if (!(localStorage.getItem('SITE_POLICY_SPONSOR') || '').trim()) {
         const txt = `🌟 Position Your Brand at the Heart of the Waldorf Community
 
 Connect directly with thousands of passionate parents, dedicated teachers, homeschoolers, and Steiner institutions worldwide. Our scrolling sponsor ticker on the homepage is the premier space to showcase your school, organic supply store, teacher training academy, or anthroposophic services.
@@ -820,8 +839,8 @@ showSuccess("Logged out successfully.");
   };
 
   return (
-    <div className="flex flex-col bg-white/20">
-      <div className="p-8 border-b border-waldorf-secondary-container/30 bg-white/40 flex justify-between items-center">
+    <div className="flex flex-col bg-cream/20">
+      <div className="p-8 border-b border-waldorf-secondary-container/30 bg-cream/40 flex justify-between items-center">
         <div>
           <h2 className="text-4xl font-serif text-waldorf-primary mb-1 font-semibold">
             {viewMode === 'admin' 
@@ -915,7 +934,7 @@ showSuccess("Logged out successfully.");
                         value={adminEmail}
                         onChange={(e) => setAdminEmail(e.target.value)}
                         required
-                        className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 text-sm bg-cream border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                       />
                     </div>
                   </div>
@@ -931,7 +950,7 @@ showSuccess("Logged out successfully.");
                         value={adminPassword}
                         onChange={(e) => setAdminPassword(e.target.value)}
                         required
-                        className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                        className="w-full pl-10 pr-4 py-2.5 text-sm bg-cream border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                       />
                     </div>
                   </div>
@@ -960,7 +979,7 @@ showSuccess("Logged out successfully.");
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           required
-                          className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                          className="w-full pl-10 pr-4 py-2.5 text-sm bg-cream border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                         />
                       </div>
                     </div>
@@ -977,7 +996,7 @@ showSuccess("Logged out successfully.");
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-white border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                    className="w-full pl-10 pr-4 py-2.5 text-sm bg-cream border border-lazure-rose/50 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                   />
                 </div>
               </div>
@@ -1015,9 +1034,9 @@ showSuccess("Logged out successfully.");
           <motion.div 
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="watercolor-card p-8 max-w-xl mx-auto space-y-6 bg-white/90 border border-gold/30 rounded-3xl text-center font-sans animate-fadeIn"
+            className="watercolor-card p-8 max-w-xl mx-auto space-y-6 bg-cream/90 border border-gold/30 rounded-3xl text-center font-sans animate-fadeIn"
           >
-            <div className="w-16 h-16 rounded-full bg-[#fdf0d0] text-[#7a4f1a] flex items-center justify-center mx-auto text-2xl">🌟</div>
+            <div className="w-16 h-16 rounded-full bg-beige text-earth-strong flex items-center justify-center mx-auto text-2xl">🌟</div>
             <h3 className="font-serif text-3xl text-waldorf-primary font-bold">Nourish Your Journey</h3>
             
             {loginRole === 'user' ? (
@@ -1050,13 +1069,13 @@ showSuccess("Logged out successfully.");
                         }
                       }
                     }}
-                    className="w-full py-3 bg-[#d4a84b] hover:bg-[#b8943f] text-white font-bold rounded-xl transition-all shadow-md font-sans text-sm cursor-pointer border-none animate-pulse"
+                    className="w-full py-3 bg-earth hover:opacity-90 text-white font-bold rounded-xl transition-all shadow-md font-sans text-sm cursor-pointer border-none animate-pulse"
                   >
                     Upgrade to Waldorf Premium ($9.99/mo)
                   </button>
                   <button 
                     onClick={() => setViewMode('seeker')}
-                    className="w-full py-2 bg-gray-100 hover:bg-gray-200 text-ink-soft font-bold rounded-xl transition-all font-sans text-xs cursor-pointer border-none"
+                    className="w-full py-2 bg-beige/50 hover:bg-beige-deep text-ink-soft font-bold rounded-xl transition-all font-sans text-xs cursor-pointer border-none"
                   >
                     Continue with Free Access
                   </button>
@@ -1068,12 +1087,12 @@ showSuccess("Logged out successfully.");
                   Maximize your reach and guidance impact! Upgrade to <strong>Mentor Pro</strong> or <strong>Featured Guide</strong>:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-sans">
-                  <div className="p-4 bg-[#fdfaf2] border border-[#d4a84b]/30 rounded-2xl font-sans">
-                    <h4 className="font-serif text-sm font-bold text-[#7a4f1a] mb-1">Mentor Pro ($19.99/mo)</h4>
+                  <div className="p-4 bg-cream border border-gold/40 rounded-2xl font-sans">
+                    <h4 className="font-serif text-sm font-bold text-earth-strong mb-1">Mentor Pro ($19.99/mo)</h4>
                     <p className="text-[11px] text-ink-soft leading-relaxed font-sans">Transform your practice with professional analytics, personalized branding, and monetization tools that help you reach more families and grow your Waldorf educational impact.</p>
                   </div>
-                  <div className="p-4 bg-[#edf2f8] border border-[#b0c4d8]/30 rounded-2xl font-sans">
-                    <h4 className="font-serif text-sm font-bold text-[#2c4a6e] mb-1">Featured Upgrade ($10/mo)</h4>
+                  <div className="p-4 bg-beige border border-border rounded-2xl font-sans">
+                    <h4 className="font-serif text-sm font-bold text-earth-strong mb-1">Featured Upgrade ($10/mo)</h4>
                     <p className="text-[11px] text-ink-soft leading-relaxed font-sans">Get top-of-directory pinning, gold badge highlights, custom promo cards, and prioritised AI Concierge placement.</p>
                   </div>
                 </div>
@@ -1106,7 +1125,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                   </button>
                   <button 
                     onClick={() => setViewMode('mentor')}
-                    className="w-full py-2 bg-gray-100 hover:bg-gray-200 text-ink-soft font-bold rounded-xl transition-all font-sans text-xs cursor-pointer border-none"
+                    className="w-full py-2 bg-beige/50 hover:bg-beige-deep text-ink-soft font-bold rounded-xl transition-all font-sans text-xs cursor-pointer border-none"
                   >
                     Continue with Free Listing
                   </button>
@@ -1123,9 +1142,9 @@ Upgrade to Mentor Pro ($19.99/mo)
             className="space-y-6"
           >
             {/* Seeker Status Card */}
-            <div className="watercolor-card p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/70">
+            <div className="watercolor-card p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-cream/70">
               <div className="flex gap-4 items-center">
-                <div className="w-12 h-12 rounded-xl bg-sage/15 border border-sage/30 flex items-center justify-center shrink-0 text-sage">
+                <div className="w-12 h-12 rounded-xl bg-beige border border-border flex items-center justify-center shrink-0 text-sage">
                   <User size={24} />
                 </div>
                 <div>
@@ -1136,20 +1155,20 @@ Upgrade to Mentor Pro ($19.99/mo)
               <button 
                 type="button" 
                 onClick={handleLogout}
-                className="px-4 py-2 bg-gray-200 text-gray-700 text-xs font-bold rounded-xl hover:bg-gray-300 transition-all cursor-pointer border-none font-sans font-semibold"
+                className="px-4 py-2 bg-beige text-ink-soft text-xs font-bold rounded-xl hover:bg-beige-deep transition-all cursor-pointer border-none font-sans font-semibold"
               >
                 Sign Out
               </button>
             </div>
 
             {/* Seeker Subscription Card */}
-            <div className="watercolor-card p-6 bg-white/70 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div className="watercolor-card p-6 bg-cream/70 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
               <div className="space-y-1 font-sans">
                 <h4 className="font-serif text-lg text-waldorf-primary font-bold">Account Membership</h4>
                 <div className="pt-1 flex items-center gap-2">
                   <span className="text-xs font-bold text-waldorf-outline font-sans">Current Tier:</span>
                   {userSubscribed ? (
-                    <span className="px-2.5 py-0.5 bg-green-50 text-green-700 text-xs font-bold rounded-full border border-green-200 flex items-center gap-1 font-sans">
+                    <span className="px-2.5 py-0.5 bg-beige text-sage text-xs font-bold rounded-full border border-border flex items-center gap-1 font-sans">
                       <CheckCircle size={10} /> Premium Active ($9.99/mo)
                     </span>
                   ) : (
@@ -1164,7 +1183,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                 <button
                   type="button"
                   onClick={handleUserStripeToggle}
-                  className="px-4 py-2 bg-gray-200 text-gray-700 text-xs font-bold rounded-xl hover:bg-gray-300 transition-all cursor-pointer border-none font-sans"
+                  className="px-4 py-2 bg-beige text-ink-soft text-xs font-bold rounded-xl hover:bg-beige-deep transition-all cursor-pointer border-none font-sans"
                 >
                   Cancel Subscription
                 </button>
@@ -1180,7 +1199,7 @@ Upgrade to Mentor Pro ($19.99/mo)
             </div>
 
             {/* Access Callout */}
-            <div className="watercolor-card p-6 bg-white/70 space-y-4">
+            <div className="watercolor-card p-6 bg-cream/70 space-y-4">
               <h4 className="font-serif text-lg text-waldorf-primary font-bold">🌿 Start Exploring</h4>
               <p className="text-xs text-waldorf-outline leading-relaxed font-sans">
                 {userSubscribed 
@@ -1204,7 +1223,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                     const event = new CustomEvent('navigate-view', { detail: 'directory' });
                     window.dispatchEvent(event);
                   }}
-                  className="px-4 py-2 bg-white border border-border text-ink-soft hover:bg-gray-50 text-xs font-bold rounded-xl transition-all cursor-pointer font-sans"
+                  className="px-4 py-2 bg-cream border border-border text-ink-soft hover:bg-cream-soft text-xs font-bold rounded-xl transition-all cursor-pointer font-sans"
                 >
                   Explore Mentors
                 </button>
@@ -1220,21 +1239,21 @@ Upgrade to Mentor Pro ($19.99/mo)
             className="space-y-6"
           >
             {/* Account Status Card */}
-            <div className="watercolor-card p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white/70">
+            <div className="watercolor-card p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-cream/70">
               <div className="flex gap-4 items-center">
                 <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-lazure-rose/50 shrink-0">
                   {mentor.status === 'Pending' || mentor.status === 'Unclaimed' || !mentor.subscriptionActive ? (
-                    <svg viewBox="0 0 100 100" className="w-full h-full bg-[#fdfaf2] p-1.5 text-sage" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" className="w-full h-full bg-cream-soft p-1.5 text-sage" aria-hidden="true">
                       <defs>
                         <radialGradient id="waterGradProfile" cx="50%" cy="50%" r="50%">
-                          <stop offset="0%" stopColor="#f7f9f5" stopOpacity="1" />
-                          <stop offset="50%" stopColor="#eaf2e3" stopOpacity="0.8" />
-                          <stop offset="100%" stopColor="#dcecd0" stopOpacity="0.1" />
+                          <stop offset="0%" stopColor="#fdfbf7" stopOpacity="1" />
+                          <stop offset="50%" stopColor="#f2ece4" stopOpacity="0.8" />
+                          <stop offset="100%" stopColor="#e7dccb" stopOpacity="0.1" />
                         </radialGradient>
                       </defs>
                       <circle cx="50" cy="50" r="40" fill="url(#waterGradProfile)" />
-                      <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#7a8c6e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                      <circle cx="50" cy="48" r="6" fill="#7a8c6e" />
+                      <path d="M50 30 C40 30 32 38 32 48 C32 60 50 74 50 74 C50 74 68 60 68 48 C68 38 60 30 50 30 Z" fill="none" stroke="#8b6f52" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                      <circle cx="50" cy="48" r="6" fill="#8b6f52" />
                     </svg>
                   ) : (
                     <img src={mentor.photoUrl} alt={mentor.name} className="w-full h-full object-cover" />
@@ -1250,7 +1269,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                   <div className="flex items-center gap-2 font-sans">
                     <span className="text-xs font-bold text-waldorf-outline">Membership Tier:</span>
                     {mentor.subscriptionActive ? (
-                      <span className="px-2.5 py-0.5 bg-green-50 text-green-700 text-xs font-bold rounded-full border border-green-200 flex items-center gap-1 font-sans">
+                      <span className="px-2.5 py-0.5 bg-beige text-sage text-xs font-bold rounded-full border border-border flex items-center gap-1 font-sans">
                         <CheckCircle size={10} /> Mentor Pro Active ($19.99/mo)
                       </span>
                     ) : (
@@ -1264,7 +1283,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                       type="button"
                       onClick={handleStripeToggle}
                       disabled={loading}
-                      className="px-3 py-1.5 bg-gray-200 text-gray-700 text-xs font-bold rounded-lg hover:bg-gray-300 transition-all cursor-pointer border-none font-sans w-full text-center"
+                      className="px-3 py-1.5 bg-beige text-ink-soft text-xs font-bold rounded-lg hover:bg-beige-deep transition-all cursor-pointer border-none font-sans w-full text-center"
                     >
                       Cancel Pro Subscription
                     </button>
@@ -1281,7 +1300,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                 <button
                   type="button"
                   onClick={handleLogout}
-                  className="px-3 py-1.5 bg-gray-200 text-gray-700 text-xs font-bold rounded-lg hover:bg-gray-300 transition-all cursor-pointer border-none font-sans w-full md:w-auto text-center"
+                  className="px-3 py-1.5 bg-beige text-ink-soft text-xs font-bold rounded-lg hover:bg-beige-deep transition-all cursor-pointer border-none font-sans w-full md:w-auto text-center"
                 >
                   Sign Out
                 </button>
@@ -1290,33 +1309,33 @@ Upgrade to Mentor Pro ($19.99/mo)
 
             {/* Pro Performance Analytics Box */}
             <div className="relative overflow-hidden rounded-[28px] border border-waldorf-secondary-container/10">
-              <div className={`p-6 bg-white/70 grid grid-cols-2 md:grid-cols-4 gap-4 ${!mentor.subscriptionActive ? 'blur-sm select-none pointer-events-none' : ''}`}>
-                <div className="bg-white/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
+              <div className={`p-6 bg-cream/70 grid grid-cols-2 md:grid-cols-4 gap-4 ${!mentor.subscriptionActive ? 'blur-sm select-none pointer-events-none' : ''}`}>
+                <div className="bg-cream/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
                   <span className="text-[10px] text-waldorf-outline block uppercase tracking-wider font-bold">Profile Views</span>
                   <span className="font-serif text-3xl font-bold text-waldorf-primary block mt-1">148</span>
-                  <span className="text-[9px] text-green-600 font-bold block mt-0.5">↑ +12% this month</span>
+                  <span className="text-[9px] text-sage font-bold block mt-0.5">↑ +12% this month</span>
                 </div>
-                <div className="bg-white/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
+                <div className="bg-cream/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
                   <span className="text-[10px] text-waldorf-outline block uppercase tracking-wider font-bold">Guidance Enquiries</span>
                   <span className="font-serif text-3xl font-bold text-waldorf-primary block mt-1">
                     {alerts.filter(al => al.description.includes(mentor.id)).length + 2}
                   </span>
                   <span className="text-[9px] text-waldorf-outline block mt-0.5">Inbox total records</span>
                 </div>
-                <div className="bg-white/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
+                <div className="bg-cream/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
                   <span className="text-[10px] text-waldorf-outline block uppercase tracking-wider font-bold">Direct URL Shares</span>
                   <span className="font-serif text-3xl font-bold text-waldorf-primary block mt-1">34</span>
-                  <span className="text-[9px] text-green-600 font-bold block mt-0.5">↑ +8% CTR</span>
+                  <span className="text-[9px] text-sage font-bold block mt-0.5">↑ +8% CTR</span>
                 </div>
-                <div className="bg-white/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
+                <div className="bg-cream/90 p-4 rounded-2xl border border-lazure-rose/20 text-center font-sans">
                   <span className="text-[10px] text-waldorf-outline block uppercase tracking-wider font-bold">Inquiry Click Rate</span>
                   <span className="font-serif text-3xl font-bold text-waldorf-primary block mt-1">9.2%</span>
-                  <span className="text-[9px] text-green-600 font-bold block mt-0.5">High resonance</span>
+                  <span className="text-[9px] text-sage font-bold block mt-0.5">High resonance</span>
                 </div>
               </div>
               
               {!mentor.subscriptionActive && (
-                <div className="absolute inset-0 bg-white/70 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
+                <div className="absolute inset-0 bg-cream/70 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center">
                   <Shield size={28} className="text-waldorf-secondary mb-2" />
                   <h4 className="font-serif text-lg font-bold text-waldorf-primary">📈 Unlock Advanced Visitor Insights</h4>
                   <p className="text-xs text-waldorf-outline max-w-sm mt-1 leading-relaxed font-sans">
@@ -1336,14 +1355,14 @@ Upgrade to Mentor Pro ($19.99/mo)
             {/* Share and Upgrade Triad */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Share Listing Card */}
-              <div className="watercolor-card p-6 bg-white/70 space-y-4">
+              <div className="watercolor-card p-6 bg-cream/70 space-y-4">
                 <h3 className="font-serif text-lg text-waldorf-primary font-bold flex items-center gap-1.5">
                   📢 Promote Your Listing
                 </h3>
                 <p className="text-xs text-waldorf-outline leading-relaxed">
                   Share your public profile link directly with your social media followers, newsletter subscribers, or school community:
                 </p>
-                <div className="bg-white p-3 rounded-xl border border-waldorf-secondary-container/20 flex justify-between items-center gap-2">
+                <div className="bg-cream p-3 rounded-xl border border-waldorf-secondary-container/20 flex justify-between items-center gap-2">
                   <span className="text-xs font-mono truncate text-waldorf-primary">
                     {`${window.location.origin}?mentorId=${mentor.id}`}
                   </span>
@@ -1358,7 +1377,7 @@ Upgrade to Mentor Pro ($19.99/mo)
               </div>
 
               {/* Upgrade Listing Card */}
-              <div className="watercolor-card p-6 bg-white/70 flex flex-col justify-between gap-4 border-2 border-dashed border-[#d4a84b]/40">
+              <div className="watercolor-card p-6 bg-cream/70 flex flex-col justify-between gap-4 border-2 border-dashed border-[#d4a84b]/40">
                 <div>
                   <h3 className="font-serif text-lg text-[#7a4f1a] font-bold flex items-center gap-1.5">
                     🚀 Featured Profile Upgrade
@@ -1370,9 +1389,9 @@ Upgrade to Mentor Pro ($19.99/mo)
                 <div className="flex justify-between items-center gap-4 mt-1 font-sans">
                   <span className="text-xs font-bold text-waldorf-outline">
                     Status: {mentor.featuredActive ? (
-                      <span className="text-green-600 font-bold">⭐ Featured Active</span>
+                      <span className="text-sage font-bold">⭐ Featured Active</span>
                     ) : (
-                      <span className="text-gray-500">Standard Tier</span>
+                      <span className="text-ink-soft">Standard Tier</span>
                     )}
                   </span>
                   <button
@@ -1386,7 +1405,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                       setFeaturedPaymentSimulated(mentor.featuredActive || false);
                       setFeaturedPromoSubmitted(false);
                     }}
-                    className="px-4 py-2 bg-gradient-to-r from-[#d4a84b] to-[#b8943f] text-white text-xs font-bold rounded-xl hover:opacity-90 shadow-md transition-all cursor-pointer whitespace-nowrap border-none font-semibold font-sans"
+                    className="px-4 py-2 bg-earth text-white text-xs font-bold rounded-xl hover:opacity-90 shadow-md transition-all cursor-pointer whitespace-nowrap border-none font-semibold font-sans"
                   >
                     {mentor.featuredActive ? 'Edit Promotion Info' : 'Upgrade to Featured ($10)'}
                   </button>
@@ -1395,7 +1414,7 @@ Upgrade to Mentor Pro ($19.99/mo)
             </div>
 
             {/* Custom Branding Selector (Pro Lock) */}
-            <div className="watercolor-card p-6 bg-white/70">
+            <div className="watercolor-card p-6 bg-cream/70">
               {mentor.subscriptionActive ? (
                 <div className="space-y-3 font-sans">
                   <h4 className="font-serif text-lg text-waldorf-primary font-bold flex items-center gap-1.5">
@@ -1409,7 +1428,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                     <select
                       value={selectedTheme}
                       onChange={e => handleSaveBranding(e.target.value)}
-                      className="px-3 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-xs text-waldorf-primary"
+                      className="px-3 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-xs text-waldorf-primary"
                     >
                       <option value="Classic">Classic Ivory (Default theme)</option>
                       <option value="Sunset">Sunset Watercolor (Warm pink-amber header)</option>
@@ -1440,7 +1459,7 @@ Upgrade to Mentor Pro ($19.99/mo)
             </div>
 
             {/* Edit Profile Form */}
-            <form onSubmit={handleSaveProfile} className="watercolor-card p-6 bg-white/60 space-y-4">
+            <form onSubmit={handleSaveProfile} className="watercolor-card p-6 bg-cream/60 space-y-4">
               <h3 className="font-serif text-lg text-waldorf-primary border-b border-waldorf-secondary-container/20 pb-2 mb-2">Edit Listing Fields</h3>
 
               {/* Title & Awards */}
@@ -1452,7 +1471,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                     value={titleText}
                     onChange={e => setTitleText(e.target.value)}
                     placeholder="Head of Music"
-                    className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                    className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                   />
                 </div>
                 <div>
@@ -1462,7 +1481,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                     value={awardsText}
                     onChange={e => setAwardsText(e.target.value)}
                     placeholder="Gold Medal, 2022"
-                    className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                    className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                   />
                 </div>
               </div>
@@ -1470,7 +1489,7 @@ Upgrade to Mentor Pro ($19.99/mo)
               {/* Photo Upload */}
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-waldorf-outline mb-1">Profile Photo (WebP)</label>
-                <input type="file" accept="image/*" onChange={handlePhotoChange} className="block w-full text-sm bg-white border border-lazure-rose/30 rounded-xl p-1" />
+                <input type="file" accept="image/*" onChange={handlePhotoChange} className="block w-full text-sm bg-cream border border-lazure-rose/30 rounded-xl p-1" />
                 {photoPreview && (
                   <img src={photoPreview} alt="Preview" className="mt-2 w-24 h-24 object-cover rounded-xl border border-waldorf-outline" />
                 )}
@@ -1484,7 +1503,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                   onChange={(e) => setSpecialtiesText(e.target.value)}
                   required
                   placeholder="Eurythmy, Parent Coaching, Storytelling"
-                  className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                  className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                 />
               </div>
 
@@ -1497,7 +1516,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                     onChange={(e) => setGradeLevel(e.target.value)}
                     required
                     placeholder="Kindergarten - Grade 3"
-                    className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                    className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                   />
                 </div>
                 <div>
@@ -1507,7 +1526,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                       type="checkbox"
                       checked={visibility}
                       onChange={e => setVisibility(e.target.checked)}
-                      className="w-4 h-4 text-waldorf-primary bg-white border-gray-300 rounded focus:ring-waldorf-primary"
+                      className="w-4 h-4 text-waldorf-primary bg-cream border-border rounded focus:ring-waldorf-primary"
                     />
                     <span className="ml-2 text-sm text-waldorf-outline">Visible in public directory (Free)</span>
                   </div>
@@ -1520,7 +1539,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                   value={bioText}
                   onChange={e => setBioText(e.target.value)}
                   placeholder="Brief biography..."
-                  className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                  className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                   rows={3}
                 />
               </div>
@@ -1532,7 +1551,7 @@ Upgrade to Mentor Pro ($19.99/mo)
                   value={lessonsText}
                   onChange={e => setLessonsText(e.target.value)}
                   placeholder="Lesson titles..."
-                  className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                  className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                 />
               </div>
 
@@ -1544,18 +1563,18 @@ Upgrade to Mentor Pro ($19.99/mo)
                   placeholder="https://instagram.com/yourhandle
 https://facebook.com/yourpage
 https://linkedin.com/in/yourprofile"
-                  className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                  className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                   rows={3}
                 />
               </div>
 
-              <div className="flex items-center gap-3 p-3 bg-white/40 border border-lazure-rose/20 rounded-xl">
+              <div className="flex items-center gap-3 p-3 bg-cream/40 border border-lazure-rose/20 rounded-xl">
                 <input
                   type="checkbox"
                   id="exportConsent"
                   checked={exportConsent}
                   onChange={e => setExportConsent(e.target.checked)}
-                  className="w-4 h-4 text-waldorf-primary bg-white border-gray-300 rounded focus:ring-waldorf-primary shrink-0"
+                  className="w-4 h-4 text-waldorf-primary bg-cream border-border rounded focus:ring-waldorf-primary shrink-0"
                 />
                 <label htmlFor="exportConsent" className="text-xs text-waldorf-outline leading-snug cursor-pointer">
                   <span className="font-bold uppercase tracking-wider">Allow contact export</span> — I consent to my contact details (email, phone, address, website, social links) being included in the admin CSV export for outreach purposes (GDPR).
@@ -1645,7 +1664,7 @@ https://linkedin.com/in/yourprofile"
               </button>
               <button 
                 onClick={() => setViewMode('login')}
-                className="px-3 py-2 font-serif text-base text-gray-500 hover:text-waldorf-primary ml-auto border-none bg-transparent cursor-pointer font-bold"
+                className="px-3 py-2 font-serif text-base text-ink-soft hover:text-waldorf-primary ml-auto border-none bg-transparent cursor-pointer font-bold"
               >
                 Exit Admin
               </button>
@@ -1655,7 +1674,7 @@ https://linkedin.com/in/yourprofile"
               <motion.div 
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="watercolor-card p-6 bg-white/60 space-y-4 max-w-lg"
+                className="watercolor-card p-6 bg-cream/60 space-y-4 max-w-lg"
               >
                 <h3 className="font-serif text-2xl text-waldorf-primary font-bold">API Key Configurations</h3>
                 <p className="text-xs text-waldorf-outline leading-relaxed font-sans">
@@ -1669,7 +1688,7 @@ https://linkedin.com/in/yourprofile"
                       placeholder="AI GenAI Key (starts with AIza...)"
                       value={geminiKey}
                       onChange={e => setGeminiKey(e.target.value)}
-                      className="w-full px-4 py-2.5 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                      className="w-full px-4 py-2.5 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                     />
                   </div>
                   <div>
@@ -1679,7 +1698,7 @@ https://linkedin.com/in/yourprofile"
                       placeholder="sk-proj-..."
                       value={openaiKey}
                       onChange={e => setOpenaiKey(e.target.value)}
-                      className="w-full px-4 py-2.5 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                      className="w-full px-4 py-2.5 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                     />
                   </div>
                   <button 
@@ -1716,7 +1735,7 @@ https://linkedin.com/in/yourprofile"
                       placeholder="admin@thewaldorfpath.com"
                       value={editAdminEmail}
                       onChange={e => setEditAdminEmail(e.target.value)}
-                      className="w-full px-4 py-2.5 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                      className="w-full px-4 py-2.5 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                     />
                   </div>
                   <div>
@@ -1726,7 +1745,7 @@ https://linkedin.com/in/yourprofile"
                       placeholder="Password"
                       value={editAdminPassword}
                       onChange={e => setEditAdminPassword(e.target.value)}
-                      className="w-full px-4 py-2.5 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+                      className="w-full px-4 py-2.5 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
                     />
                   </div>
                   <button 
@@ -1767,7 +1786,7 @@ https://linkedin.com/in/yourprofile"
                 className="space-y-6"
               >
                 {/* Policies Editing Box */}
-                <div className="watercolor-card p-6 bg-white/60 space-y-4">
+                <div className="watercolor-card p-6 bg-cream/60 space-y-4">
                   <h3 className="font-serif text-2xl text-waldorf-primary font-bold">Edit Legal & Sponsorship Policies</h3>
                   <p className="text-sm text-waldorf-outline">Customize the pre-filled contents shown in the global footer modals.</p>
                   
@@ -1778,7 +1797,7 @@ https://linkedin.com/in/yourprofile"
                         value={adminPrivacyText}
                         onChange={e => setAdminPrivacyText(e.target.value)}
                         rows={6}
-                        className="w-full p-3 text-xs bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
+                        className="w-full p-3 text-xs bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
                       />
                     </div>
                     <div>
@@ -1787,7 +1806,25 @@ https://linkedin.com/in/yourprofile"
                         value={adminTermsText}
                         onChange={e => setAdminTermsText(e.target.value)}
                         rows={6}
-                        className="w-full p-3 text-xs bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
+                        className="w-full p-3 text-xs bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-waldorf-outline mb-1 font-sans">Affiliate Commissions Disclosure Text</label>
+                      <textarea
+                        value={adminAffiliateText}
+                        onChange={e => setAdminAffiliateText(e.target.value)}
+                        rows={6}
+                        className="w-full p-3 text-xs bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold uppercase tracking-wider text-waldorf-outline mb-1 font-sans">Accuracy-Verification Disclaimer Text</label>
+                      <textarea
+                        value={adminAccuracyText}
+                        onChange={e => setAdminAccuracyText(e.target.value)}
+                        rows={6}
+                        className="w-full p-3 text-xs bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
                       />
                     </div>
                     <div>
@@ -1796,7 +1833,7 @@ https://linkedin.com/in/yourprofile"
                         value={adminCookiesText}
                         onChange={e => setAdminCookiesText(e.target.value)}
                         rows={6}
-                        className="w-full p-3 text-xs bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
+                        className="w-full p-3 text-xs bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
                       />
                     </div>
                     <div>
@@ -1805,16 +1842,18 @@ https://linkedin.com/in/yourprofile"
                         value={adminSponsorText}
                         onChange={e => setAdminSponsorText(e.target.value)}
                         rows={6}
-                        className="w-full p-3 text-xs bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
+                        className="w-full p-3 text-xs bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary font-sans"
                       />
                     </div>
                   </div>
                   
                   <button 
                     onClick={() => {
-                      localStorage.setItem('SITE_POLICY_PRIVACY', adminPrivacyText);
-                      localStorage.setItem('SITE_POLICY_TERMS', adminTermsText);
-                      localStorage.setItem('SITE_POLICY_COOKIES', adminCookiesText);
+                      localStorage.setItem('SITE_POLICY_PRIVACY', adminPrivacyText || DEFAULT_PRIVACY);
+                      localStorage.setItem('SITE_POLICY_TERMS', adminTermsText || DEFAULT_TERMS);
+                      localStorage.setItem('SITE_POLICY_COOKIES', adminCookiesText || DEFAULT_COOKIES);
+                      localStorage.setItem(POLICY_STORAGE_KEYS.affiliate, adminAffiliateText || DEFAULT_AFFILIATE_DISCLOSURE);
+                      localStorage.setItem(POLICY_STORAGE_KEYS.accuracy, adminAccuracyText || DEFAULT_ACCURACY_DISCLAIMER);
                       localStorage.setItem('SITE_POLICY_SPONSOR', adminSponsorText);
                       showSuccess('Policy content saved successfully!');
                     }}
@@ -1825,28 +1864,28 @@ https://linkedin.com/in/yourprofile"
                 </div>
 
                 {/* Manage Sponsors List */}
-                <div className="watercolor-card p-6 bg-white/60 space-y-4">
+                <div className="watercolor-card p-6 bg-cream/60 space-y-4">
                   <h3 className="font-serif text-2xl text-waldorf-primary font-bold">Manage Featured Sponsors Ticker</h3>
                   
                   {/* Add Sponsor Form */}
-                  <form onSubmit={handleAddSponsorSubmit} className="bg-white/40 p-4 rounded-2xl border border-lazure-rose/20 space-y-3 font-sans">
+                  <form onSubmit={handleAddSponsorSubmit} className="bg-cream/40 p-4 rounded-2xl border border-lazure-rose/20 space-y-3 font-sans">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-waldorf-secondary">Add New Sponsor Entry</h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <div>
                         <label className="block text-[10px] font-bold uppercase text-waldorf-outline mb-0.5">Sponsor Brand Name</label>
-                        <input type="text" value={newSponsorName} onChange={e => setNewSponsorName(e.target.value)} required placeholder="e.g. TeachingWaldorf" className="w-full px-3 py-1.5 text-xs bg-white border border-lazure-rose/25 rounded-lg outline-none" />
+                        <input type="text" value={newSponsorName} onChange={e => setNewSponsorName(e.target.value)} required placeholder="e.g. TeachingWaldorf" className="w-full px-3 py-1.5 text-xs bg-cream border border-lazure-rose/25 rounded-lg outline-none" />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold uppercase text-waldorf-outline mb-0.5">Direct Affiliate/Website Link</label>
-                        <input type="url" value={newSponsorLink} onChange={e => setNewSponsorLink(e.target.value)} required placeholder="https://..." className="w-full px-3 py-1.5 text-xs bg-white border border-lazure-rose/25 rounded-lg outline-none" />
+                        <input type="url" value={newSponsorLink} onChange={e => setNewSponsorLink(e.target.value)} required placeholder="https://..." className="w-full px-3 py-1.5 text-xs bg-cream border border-lazure-rose/25 rounded-lg outline-none" />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold uppercase text-waldorf-outline mb-0.5">Logo URL (300 x 300px WebP)</label>
-                        <input type="text" value={newSponsorLogo} onChange={e => setNewSponsorLogo(e.target.value)} required placeholder="https://..." className="w-full px-3 py-1.5 text-xs bg-white border border-lazure-rose/25 rounded-lg outline-none" />
+                        <input type="text" value={newSponsorLogo} onChange={e => setNewSponsorLogo(e.target.value)} required placeholder="https://..." className="w-full px-3 py-1.5 text-xs bg-cream border border-lazure-rose/25 rounded-lg outline-none" />
                       </div>
                       <div>
                         <label className="block text-[10px] font-bold uppercase text-waldorf-outline mb-0.5">Short Promo Description</label>
-                        <input type="text" value={newSponsorDesc} onChange={e => setNewSponsorDesc(e.target.value)} required placeholder="e.g. Layout planners and Block booklets." className="w-full px-3 py-1.5 text-xs bg-white border border-lazure-rose/25 rounded-lg outline-none" />
+                        <input type="text" value={newSponsorDesc} onChange={e => setNewSponsorDesc(e.target.value)} required placeholder="e.g. Layout planners and Block booklets." className="w-full px-3 py-1.5 text-xs bg-cream border border-lazure-rose/25 rounded-lg outline-none" />
                       </div>
                     </div>
                     <button type="submit" className="px-4 py-1.5 bg-waldorf-secondary text-white text-xs font-bold rounded-lg hover:opacity-90 shadow-sm border-none cursor-pointer">
@@ -1860,7 +1899,7 @@ https://linkedin.com/in/yourprofile"
                     {adminSponsors.length > 0 ? (
                       <div className="space-y-2 max-h-[40vh] overflow-y-auto pr-2 custom-scrollbar font-sans">
                         {adminSponsors.map((sp, idx) => (
-                          <div key={idx} className="bg-white p-3 rounded-xl border border-lazure-rose/20 flex justify-between items-center gap-4">
+                          <div key={idx} className="bg-cream p-3 rounded-xl border border-lazure-rose/20 flex justify-between items-center gap-4">
                             <div className="flex items-center gap-3">
                               <img src={sp.logoUrl} alt={sp.name} className="w-8 h-8 rounded-full object-cover border border-border shrink-0" />
                               <div>
@@ -1892,7 +1931,7 @@ https://linkedin.com/in/yourprofile"
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="watercolor-card p-6 bg-white/60 space-y-4 max-w-lg"
+                className="watercolor-card p-6 bg-cream/60 space-y-4 max-w-lg"
               >
                 <h3 className="font-serif text-2xl text-waldorf-primary font-bold flex items-center gap-2">
                   <FileSpreadsheet size={20} /> Export Data
@@ -1931,7 +1970,7 @@ https://linkedin.com/in/yourprofile"
                   Only export mentors who consented (GDPR)
                 </label>
 
-                <div className="rounded-xl bg-white border border-waldorf-secondary-container/40 p-4 space-y-1.5">
+                <div className="rounded-xl bg-cream border border-waldorf-secondary-container/40 p-4 space-y-1.5">
                   <p className="text-xs font-bold text-waldorf-primary uppercase tracking-wider flex items-center gap-1.5">
                     <Database size={13} /> What's included
                   </p>
@@ -1973,15 +2012,15 @@ https://linkedin.com/in/yourprofile"
                         <div 
                           key={al.id} 
                           className={`watercolor-card p-6 border flex justify-between items-start gap-4 transition-all ${
-                            al.status === 'Resolved' ? 'bg-white/40 opacity-70 border-white/20' : 'bg-white/70 border-lazure-rose'
+                            al.status === 'Resolved' ? 'bg-cream/40 opacity-70 border-white/20' : 'bg-cream/70 border-lazure-rose'
                           }`}
                         >
                           <div className="space-y-3">
                             <div className="flex items-center gap-3">
                               <span className={`px-2.5 py-1 text-xs font-bold rounded-full uppercase tracking-wider ${
                                 al.alertType === 'New Mentor Claimed' || al.alertType === 'Unclaimed Lead Routed'
-                                  ? 'bg-amber-100 text-amber-800' 
-                                  : 'bg-indigo-100 text-indigo-800'
+                                  ? 'bg-beige text-earth-strong'
+                                  : 'bg-beige-deep/60 text-earth-strong'
                               }`}>
                                 {al.alertType}
                               </span>
@@ -1994,7 +2033,7 @@ https://linkedin.com/in/yourprofile"
                             </p>
                             <div className="flex items-center gap-1.5 text-xs font-sans">
                               <span className="text-waldorf-outline font-semibold">Status:</span>
-                              <span className={`font-bold ${al.status === 'Resolved' ? 'text-green-600' : 'text-amber-600'}`}>
+                              <span className={`font-bold ${al.status === 'Resolved' ? 'text-sage' : 'text-earth-strong'}`}>
                                 {al.status}
                               </span>
                             </div>
@@ -2015,7 +2054,7 @@ https://linkedin.com/in/yourprofile"
                                       });
                                     }}
                                     disabled={loading}
-                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-green-600 text-white text-xs font-bold rounded-xl hover:bg-green-700 transition-all shadow-sm cursor-pointer w-full border-none font-sans"
+                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-waldorf-primary text-white text-xs font-bold rounded-xl hover:opacity-95 transition-all shadow-sm cursor-pointer w-full border-none font-sans"
                                   >
                                     <Check size={12} /> Approve Claim
                                   </button>
@@ -2028,7 +2067,7 @@ https://linkedin.com/in/yourprofile"
                                         mentorEmail: claim.mentorEmail
                                       });
                                     }}
-                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-amber-500 text-white text-xs font-bold rounded-xl hover:bg-amber-600 transition-all shadow-sm cursor-pointer w-full animate-pulse border-none font-sans"
+                                    className="flex items-center justify-center gap-1.5 px-3.5 py-2 bg-earth text-white text-xs font-bold rounded-xl hover:opacity-90 transition-all shadow-sm cursor-pointer w-full animate-pulse border-none font-sans"
                                   >
                                     📧 Request ID Proof
                                   </button>
@@ -2047,7 +2086,7 @@ https://linkedin.com/in/yourprofile"
                         </div>
                       ))
                     ) : (
-                      <div className="text-center py-20 bg-white/40 rounded-[28px] border border-white/20 p-8 text-waldorf-outline italic font-serif text-base">
+                      <div className="text-center py-20 bg-cream/40 rounded-[28px] border border-white/20 p-8 text-waldorf-outline italic font-serif text-base">
                         No {adminTab === 'claims' ? 'claims' : 'inquiries'} found in Teable.
                       </div>
                     );
@@ -2060,8 +2099,8 @@ https://linkedin.com/in/yourprofile"
 
         {/* Email Draft Modal */}
         {activeDraft && (
-          <div className="fixed inset-0 bg-black/45 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-            <div className="bg-white border border-waldorf-secondary-container/20 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary">
+          <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+            <div className="bg-cream border border-waldorf-secondary-container/20 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary">
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-serif text-2xl text-waldorf-primary font-bold">
@@ -2073,18 +2112,18 @@ https://linkedin.com/in/yourprofile"
                 </div>
                 <button 
                   onClick={() => setActiveDraft(null)}
-                  className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
+                  className="p-1.5 hover:bg-beige/50 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
                 >
                   <X size={18} />
                 </button>
               </div>
 
-              <div className="space-y-4 bg-gray-50 p-5 rounded-2xl border border-gray-200 font-sans">
+              <div className="space-y-4 bg-cream-soft p-5 rounded-2xl border border-border font-sans">
                 <div>
                   <span className="text-[10px] font-bold text-waldorf-outline uppercase tracking-wider block">Recipient Email</span>
                   <span className="text-sm font-semibold">{activeDraft.mentorEmail || 'No email parsed'}</span>
                 </div>
-                <hr className="border-gray-200" />
+                <hr className="border-border" />
                 <div>
                   <span className="text-[10px] font-bold text-waldorf-outline uppercase tracking-wider block">Email Subject</span>
                   <span className="text-sm font-bold">
@@ -2093,7 +2132,7 @@ https://linkedin.com/in/yourprofile"
                       : 'Welcome to The Waldorf Path! Your profile has been approved'}
                   </span>
                 </div>
-                <hr className="border-gray-200" />
+                <hr className="border-border" />
                 <div>
                   <span className="text-[10px] font-bold text-waldorf-outline uppercase tracking-wider block">Email Body</span>
                   <pre className="text-xs text-waldorf-primary mt-2 font-mono whitespace-pre-wrap leading-relaxed select-all">
@@ -2142,7 +2181,7 @@ Nina & The Waldorf Path Team`}
                 </button>
                 <button 
                   onClick={() => setActiveDraft(null)}
-                  className="px-6 py-2.5 bg-gray-200 text-gray-700 text-xs font-bold rounded-xl hover:bg-gray-300 transition-all cursor-pointer text-center border-none"
+                  className="px-6 py-2.5 bg-beige text-ink-soft text-xs font-bold rounded-xl hover:bg-beige-deep transition-all cursor-pointer text-center border-none"
                 >
                   Close
                 </button>
@@ -2153,8 +2192,8 @@ Nina & The Waldorf Path Team`}
 
         {/* Featured Upgrade Modal */}
         {showUpgradeModal && (
-          <div className="fixed inset-0 bg-black/45 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-            <div className="bg-white border border-[#d4a84b]/30 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary" onClick={e => e.stopPropagation()}>
+          <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+            <div className="bg-cream border border-[#d4a84b]/30 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary" onClick={e => e.stopPropagation()}>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-serif text-2xl text-waldorf-primary font-bold">
@@ -2166,7 +2205,7 @@ Nina & The Waldorf Path Team`}
                 </div>
                 <button 
                   onClick={() => setShowUpgradeModal(false)}
-                  className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
+                  className="p-1.5 hover:bg-beige/50 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
                 >
                   <X size={18} />
                 </button>
@@ -2174,8 +2213,8 @@ Nina & The Waldorf Path Team`}
 
               {!featuredPaymentSimulated ? (
                 <div className="space-y-4">
-                  <div className="bg-amber-50/50 border border-[#d4a84b]/30 p-5 rounded-2xl space-y-3">
-                    <h4 className="font-bold text-sm text-[#7a4f1a] uppercase tracking-wider font-sans">Featured Benefits ($10/month)</h4>
+                  <div className="bg-beige/60 border border-border p-5 rounded-2xl space-y-3">
+                    <h4 className="font-bold text-sm text-earth-strong uppercase tracking-wider font-sans">Featured Benefits ($10/month)</h4>
                     <ul className="space-y-2 text-xs text-waldorf-primary list-disc pl-4 leading-relaxed font-sans">
                       <li><strong>Pinned Placement</strong>: Pinned to the very top of search queries and directory listings.</li>
                       <li><strong>⭐ Featured Guide Badge</strong>: Displayed with gold borders and a star badge on directory cards.</li>
@@ -2185,14 +2224,14 @@ Nina & The Waldorf Path Team`}
                   </div>
                   <button
                     onClick={handleFeaturedStripeCheckout}
-                    className="w-full py-3 bg-[#6772e5] hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none"
+                    className="w-full py-3 bg-earth hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none"
                   >
                     <CreditCard size={14} /> Simulate Stripe Checkout ($10.00)
                   </button>
                 </div>
               ) : !featuredPromoSubmitted ? (
                 <form onSubmit={handleFeaturedPromoSubmit} className="space-y-4 font-sans">
-                  <div className="p-4 bg-green-50 border border-green-100 text-green-700 rounded-2xl text-xs flex gap-2 items-start font-sans">
+                  <div className="p-4 bg-beige/70 border border-border text-sage rounded-2xl text-xs flex gap-2 items-start font-sans">
                     <span className="font-bold">✓</span>
                     <div>
                       <p className="font-bold">Upgrade Active / Payment Verified!</p>
@@ -2209,7 +2248,7 @@ Nina & The Waldorf Path Team`}
                         onChange={e => setFeaturedPromoTitle(e.target.value)} 
                         required 
                         placeholder="e.g. Summer Chalkboard Art Masterclass" 
-                        className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary" 
+                        className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary"
                       />
                     </div>
                     <div>
@@ -2220,7 +2259,7 @@ Nina & The Waldorf Path Team`}
                         onChange={e => setFeaturedPromoLink(e.target.value)} 
                         required 
                         placeholder="e.g. Link to checkout, booking, or defaults to profile" 
-                        className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary" 
+                        className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary"
                       />
                       <span className="text-[10px] text-waldorf-outline/80 mt-1 block leading-tight">
                         Defaults to your public path, but can overwrite to point to your website, booking page, etc.
@@ -2233,7 +2272,7 @@ Nina & The Waldorf Path Team`}
                         value={featuredPromoImage} 
                         onChange={e => setFeaturedPromoImage(e.target.value)} 
                         placeholder="https://..." 
-                        className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary" 
+                        className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary"
                       />
                     </div>
                     <div>
@@ -2245,27 +2284,27 @@ Nina & The Waldorf Path Team`}
                         maxLength={150} 
                         placeholder="A short tagline or offer description..." 
                         rows={2}
-                        className="w-full px-4 py-2 text-sm bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary resize-none" 
+                        className="w-full px-4 py-2 text-sm bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-waldorf-primary resize-none"
                       />
                     </div>
 
                     <button 
                       type="submit" 
-                      className="w-full py-3 bg-gradient-to-r from-[#d4a84b] to-[#b8943f] text-white text-sm font-bold rounded-xl hover:opacity-90 shadow-md transition-all cursor-pointer border-none font-sans"
+                      className="w-full py-3 bg-earth text-white text-sm font-bold rounded-xl hover:opacity-90 shadow-md transition-all cursor-pointer border-none font-sans"
                     >
                       Save & Activate Promotion
                     </button>
                   </div>
                 </form>
               ) : (
-                <div className="p-6 bg-green-50 border border-green-100 text-green-700 rounded-2xl text-center space-y-3 font-sans">
+                <div className="p-6 bg-beige/70 border border-border text-sage rounded-2xl text-center space-y-3 font-sans">
                   <p className="text-sm font-bold">Featured Settings Saved!</p>
                   <p className="text-xs leading-relaxed opacity-90 font-sans">
                     Your guide highlight banner is active in search results, and details have been logged in the admin feed.
                   </p>
                   <button 
                     onClick={() => setShowUpgradeModal(false)} 
-                    className="px-6 py-2 bg-green-600 text-white rounded-xl text-xs hover:bg-green-700 border-none cursor-pointer"
+                    className="px-6 py-2 bg-waldorf-primary text-white rounded-xl text-xs hover:opacity-95 border-none cursor-pointer"
                   >
                     Done
                   </button>
@@ -2277,8 +2316,8 @@ Nina & The Waldorf Path Team`}
 
         {/* Premium Upgrade Modal */}
         {showSeekerUpgradeModal && (
-          <div className="fixed inset-0 bg-black/45 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-            <div className="bg-white border border-waldorf-secondary-container/20 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary" onClick={e => e.stopPropagation()}>
+          <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+            <div className="bg-cream border border-waldorf-secondary-container/20 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary" onClick={e => e.stopPropagation()}>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-serif text-2xl text-waldorf-primary font-bold">
@@ -2290,15 +2329,15 @@ Nina & The Waldorf Path Team`}
                 </div>
                 <button 
                   onClick={() => setShowSeekerUpgradeModal(false)}
-                  className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
+                  className="p-1.5 hover:bg-beige/50 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
                 >
                   <X size={18} />
                 </button>
               </div>
 
               <div className="space-y-4">
-                <div className="bg-amber-50/50 border border-amber-200/30 p-5 rounded-2xl space-y-3">
-                  <h4 className="font-bold text-sm text-[#7a4f1a] uppercase tracking-wider font-sans">Waldorf Premium Benefits ($9.99/month)</h4>
+                <div className="bg-beige/60 border border-border p-5 rounded-2xl space-y-3">
+                  <h4 className="font-bold text-sm text-earth-strong uppercase tracking-wider font-sans">Waldorf Premium Benefits ($9.99/month)</h4>
 <ul className="space-y-2 text-xs text-waldorf-primary list-disc pl-4 leading-relaxed font-sans font-medium">
   <li><strong>Unlimited Premium Downloads</strong>: Instant access to our entire library of exclusive seasonal rhythms, lesson plans, handwork guides, and teaching resources - all downloadable for immediate use in your home or classroom.</li>
   <li><strong>Expert-Curated Resources</strong>: Carefully selected materials from master Waldorf educators worldwide, saving you countless hours of research and ensuring authentic, developmentally-appropriate content.</li>
@@ -2311,7 +2350,7 @@ Nina & The Waldorf Path Team`}
                     setShowSeekerUpgradeModal(false);
                     handleUserStripeToggle();
                   }}
-                  className="w-full py-3 bg-[#6772e5] hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none"
+                  className="w-full py-3 bg-earth hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none"
                 >
                   <CreditCard size={14} /> Get Waldorf Premium via Stripe ($9.99)
                 </button>
@@ -2322,8 +2361,8 @@ Nina & The Waldorf Path Team`}
 
         {/* Mentor Pro Upgrade Modal */}
         {showMentorProUpgradeModal && (
-          <div className="fixed inset-0 bg-black/45 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
-            <div className="bg-white border border-waldorf-secondary-container/20 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary" onClick={e => e.stopPropagation()}>
+          <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+            <div className="bg-cream border border-waldorf-secondary-container/20 rounded-[32px] max-w-lg w-full p-8 shadow-2xl flex flex-col gap-6 text-sm text-waldorf-primary" onClick={e => e.stopPropagation()}>
               <div className="flex justify-between items-start">
                 <div>
                   <h3 className="font-serif text-2xl text-waldorf-primary font-bold">
@@ -2335,15 +2374,15 @@ Nina & The Waldorf Path Team`}
                 </div>
                 <button 
                   onClick={() => setShowMentorProUpgradeModal(false)}
-                  className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
+                  className="p-1.5 hover:bg-beige/50 rounded-full transition-colors text-waldorf-outline cursor-pointer border-none bg-transparent"
                 >
                   <X size={18} />
                 </button>
               </div>
 
               <div className="space-y-4">
-                <div className="bg-amber-50/50 border border-amber-200/30 p-5 rounded-2xl space-y-3">
-                  <h4 className="font-bold text-sm text-[#7a4f1a] uppercase tracking-wider font-sans">Mentor Pro Benefits ($19.99/month)</h4>
+                <div className="bg-beige/60 border border-border p-5 rounded-2xl space-y-3">
+                  <h4 className="font-bold text-sm text-earth-strong uppercase tracking-wider font-sans">Mentor Pro Benefits ($19.99/month)</h4>
 <ul className="space-y-2 text-xs text-waldorf-primary list-disc pl-4 leading-relaxed font-sans font-medium">
   <li><strong>Professional Insights & Analytics</strong>: Gain deep visibility into your impact with comprehensive analytics tracking profile views, engagement metrics, and inquiry patterns - helping you refine your approach and reach more families seeking your expertise.</li>
   <li><strong>Personalized Branding</strong>: Stand out with beautiful, hand-crafted Watercolor themes (Sunset Watercolor, Forest Sage, Lavender Dream) that reflect your unique educational approach and attract your ideal clients.</li>
@@ -2357,7 +2396,7 @@ onClick={async () => {
     setShowMentorProUpgradeModal(false);
     await handleCreateStripePaymentLink('mentor-pro');
   }}
-                  className="w-full py-3 bg-[#6772e5] hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none"
+                  className="w-full py-3 bg-earth hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none"
                 >
                   <CreditCard size={14} /> Get Mentor Pro via Stripe ($19.99)
                 </button>
@@ -2405,9 +2444,9 @@ function MonthlyStats({ mentorId }: MonthlyStatsProps) {
   }, [mentorId]);
 
   return (
-    <div className="watercolor-card p-4 bg-white/70 flex items-center justify-between">
+    <div className="watercolor-card p-4 bg-cream/70 flex items-center justify-between">
       <span className="text-waldorf-primary font-bold">Enquiries this month</span>
-      <span className={`px-3 py-1 rounded-full ${count > 0 ? 'bg-waldorf-primary text-white font-bold' : 'bg-gray-200 text-gray-600'}`}>
+      <span className={`px-3 py-1 rounded-full ${count > 0 ? 'bg-waldorf-primary text-white font-bold' : 'bg-beige text-ink-soft'}`}>
         {loading ? '...' : count}
       </span>
     </div>
@@ -2470,7 +2509,7 @@ function MessageInbox({ mentorId }: MessageInboxProps) {
   };
 
   return (
-    <div className="watercolor-card p-4 bg-white/60 space-y-4">
+    <div className="watercolor-card p-4 bg-cream/60 space-y-4">
       <h4 className="font-serif text-lg text-waldorf-primary font-bold">Message Inbox</h4>
       {loading && <p className="text-sm text-waldorf-outline font-sans">Loading messages...</p>}
       {messages.length > 0 ? (
@@ -2479,14 +2518,14 @@ function MessageInbox({ mentorId }: MessageInboxProps) {
             <p className="text-xs text-waldorf-outline font-sans"><strong>{m.seekerName || 'Seeker'}</strong> ({m.seekerEmail}) – {new Date(m.createdAt).toLocaleDateString()}</p>
             <p className="text-base text-waldorf-primary font-serif italic">"{m.message}"</p>
             {m.reply && (
-              <div className="bg-green-50 border border-green-200 rounded p-2 text-xs text-green-700 font-sans">
+              <div className="bg-beige/70 border border-border rounded p-2 text-xs text-sage font-sans">
                 <strong>Your Reply:</strong> {m.reply}
                 {m.repliedAt && <span className="ml-2">({new Date(m.repliedAt).toLocaleDateString()})</span>}
               </div>
             )}
             <div className="flex gap-2 mt-2 items-center font-sans">
               {m.status === 'New' && (
-                <button onClick={() => markAsRead(m.id, m.status)} className="px-2 py-1 bg-blue-100 text-blue-700 text-xs font-bold rounded cursor-pointer border-none">Mark Read</button>
+                <button onClick={() => markAsRead(m.id, m.status)} className="px-2 py-1 bg-beige text-earth-strong text-xs font-bold rounded cursor-pointer border border-border">Mark Read</button>
               )}
               <input 
                 type="text" 
@@ -2574,9 +2613,9 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
   };
 
   return (
-    <div className="watercolor-card p-6 bg-white/60 space-y-4 text-sm text-waldorf-primary animate-fadeIn mt-6">
+    <div className="watercolor-card p-6 bg-cream/60 space-y-4 text-sm text-waldorf-primary animate-fadeIn mt-6">
       <h4 className="font-serif text-lg text-waldorf-primary border-b border-waldorf-secondary-container/20 pb-2 mb-2 flex items-center gap-2 font-bold">
-        <Sparkles size={16} className="text-gold animate-pulse" />
+        <Sparkles size={16} className="text-gold-strong animate-pulse" />
         Upload New Lesson Resource
       </h4>
       <form onSubmit={handleSubmit} className="space-y-4 text-sm">
@@ -2588,7 +2627,7 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
             value={title}
             onChange={e => setTitle(e.target.value)}
             required
-            className="w-full px-4 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+            className="w-full px-4 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
           />
         </div>
 
@@ -2598,7 +2637,7 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
             <select
               value={category}
               onChange={e => setCategory(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors text-sm text-waldorf-primary font-sans"
+              className="w-full px-3 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors text-sm text-waldorf-primary font-sans"
             >
               {categories.map(cat => (
                 <option key={cat} value={cat} className="text-waldorf-primary font-sans">{cat}</option>
@@ -2610,7 +2649,7 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
             <select
               value={grade}
               onChange={e => setGrade(e.target.value)}
-              className="w-full px-3 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors text-sm text-waldorf-primary font-sans"
+              className="w-full px-3 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors text-sm text-waldorf-primary font-sans"
             >
               {grades.map(gr => (
                 <option key={gr} value={gr} className="text-waldorf-primary font-sans">{gr}</option>
@@ -2625,14 +2664,14 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
             value={accessType}
             onChange={e => setAccessType(e.target.value as any)}
             disabled={!subscriptionActive}
-            className="w-full px-3 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-sm text-waldorf-primary font-sans"
+            className="w-full px-3 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary text-sm text-waldorf-primary font-sans"
           >
             <option value="free" className="font-sans">Free Access (Available to everyone)</option>
             <option value="pro" className="font-sans">🔒 Premium Lock (Requires $9.99/mo subscription to download)</option>
             <option value="direct" className="font-sans">🔒 Direct Purchase (Sell directly via your own checkout link)</option>
           </select>
           {!subscriptionActive && (
-            <div className="text-xs text-[#7a4f1a] font-sans block mt-1.5 leading-relaxed font-semibold bg-amber-50/50 border border-amber-200/50 p-3 rounded-xl">
+            <div className="text-xs text-earth-strong font-sans block mt-1.5 leading-relaxed font-semibold bg-cream-soft border border-border p-3 rounded-xl">
               🚀 <strong>Monetize Your Material & Build Exclusivity</strong>: Lock curriculum blocks behind subscriber tiers or set up direct Gumroad/PayPal sales links. Turn your lesson plans into an income stream while reaching thousands of seekers! 
               <button 
                 type="button" 
@@ -2654,9 +2693,9 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
               value={externalUrl}
               onChange={e => setExternalUrl(e.target.value)}
               required
-              className="w-full px-4 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+              className="w-full px-4 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
             />
-            <div className="p-3.5 bg-amber-50/60 border border-amber-200/50 rounded-2xl text-xs text-[#7a4f1a] font-sans leading-relaxed flex gap-2">
+            <div className="p-3.5 bg-beige/60 border border-border rounded-2xl text-xs text-earth-strong font-sans leading-relaxed flex gap-2">
               <span className="text-base font-semibold">⚠️</span>
               <div>
                 <strong>Direct Settlement Notice</strong>: The Waldorf Path directory does not handle customer checkout transactions, hold client funds, or process fees. You must configure your own payment infrastructure (such as PayPal, Gumroad, BuyMeACoffee, or custom Stripe invoices) and paste your check-out redirect link above. Transactions are resolved directly with you.
@@ -2672,7 +2711,7 @@ function ResourceUploadForm({ subscriptionActive, onOpenUpgradeModal, mentorId }
               value={fileLink}
               onChange={e => setFileLink(e.target.value)}
               required
-              className="w-full px-4 py-2 bg-white border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
+              className="w-full px-4 py-2 bg-cream border border-lazure-rose/30 rounded-xl outline-none focus:border-waldorf-secondary transition-colors"
             />
           </div>
         )}
@@ -2747,23 +2786,23 @@ function BlogWorkspace({ featuredActive, mentorId, mentorName, onOpenUpgradeModa
   };
 
   return (
-    <div className="watercolor-card p-6 bg-white/60 space-y-6 relative overflow-hidden font-sans">
+    <div className="watercolor-card p-6 bg-cream/60 space-y-6 relative overflow-hidden font-sans">
       <div className="flex justify-between items-center border-b border-waldorf-secondary-container/20 pb-2">
         <h4 className="font-serif text-lg text-waldorf-primary font-bold">Featured Blog Articles</h4>
-        <span className="px-2 py-0.5 bg-gold-pale text-[#7a4f1a] text-[10px] font-bold rounded-full border border-gold uppercase tracking-wider font-sans">
+        <span className="px-2 py-0.5 bg-beige-deep text-earth-strong text-[10px] font-bold rounded-full border border-gold/40 uppercase tracking-wider font-sans">
           Featured Exclusive
         </span>
       </div>
 
       {!featuredActive ? (
-        <div className="p-6 bg-amber-50/50 border border-amber-200/30 rounded-2xl text-center space-y-3 font-sans">
-          <p className="text-sm font-semibold text-[#7a4f1a] leading-relaxed">
+        <div className="p-6 bg-beige/60 border border-border rounded-2xl text-center space-y-3 font-sans">
+          <p className="text-sm font-semibold text-earth-strong leading-relaxed">
             📝 <strong>Unlock Blog Publishing</strong>: Share your pedagogical insights, seasonal storytelling, and class verses. Blog post creation is reserved exclusively for Featured Waldorf Guides.
           </p>
           <button
             type="button"
             onClick={onOpenUpgradeModal}
-            className="px-4 py-2 bg-gradient-to-r from-[#d4a84b] to-[#b8943f] text-white text-xs font-bold rounded-xl hover:opacity-95 shadow-sm border-none cursor-pointer"
+            className="px-4 py-2 bg-earth text-white text-xs font-bold rounded-xl hover:opacity-90 shadow-sm border-none cursor-pointer"
           >
             Upgrade to Featured Guide
           </button>
@@ -2771,7 +2810,7 @@ function BlogWorkspace({ featuredActive, mentorId, mentorName, onOpenUpgradeModa
       ) : (
         <div className="space-y-6 font-sans">
           {/* New Article Form */}
-          <form onSubmit={handleCreateArticle} className="space-y-4 font-sans bg-white/40 p-4 rounded-2xl border border-lazure-rose/20">
+          <form onSubmit={handleCreateArticle} className="space-y-4 font-sans bg-cream/40 p-4 rounded-2xl border border-lazure-rose/20">
             <h5 className="text-xs font-bold uppercase tracking-wider text-waldorf-secondary">Publish New Article</h5>
             <div>
               <label className="block text-[10px] font-bold uppercase text-waldorf-outline mb-0.5">Article Title</label>
@@ -2781,7 +2820,7 @@ function BlogWorkspace({ featuredActive, mentorId, mentorName, onOpenUpgradeModa
                 onChange={e => setTitle(e.target.value)} 
                 required 
                 placeholder="e.g. Nurturing the Sanguine Child in Spring" 
-                className="w-full px-3 py-1.5 text-xs bg-white border border-lazure-rose/25 rounded-lg outline-none" 
+                className="w-full px-3 py-1.5 text-xs bg-cream border border-lazure-rose/25 rounded-lg outline-none"
               />
             </div>
             <div>
@@ -2792,10 +2831,10 @@ function BlogWorkspace({ featuredActive, mentorId, mentorName, onOpenUpgradeModa
                 required 
                 rows={4}
                 placeholder="Write your Waldorf reflections, verses, or educational advice here..." 
-                className="w-full px-3 py-2 text-xs bg-white border border-lazure-rose/25 rounded-lg outline-none resize-none font-serif" 
+                className="w-full px-3 py-2 text-xs bg-cream border border-lazure-rose/25 rounded-lg outline-none resize-none font-serif"
               />
             </div>
-            <button type="submit" className="px-4 py-1.5 bg-[#d4a84b] hover:opacity-90 text-white text-xs font-bold rounded-lg cursor-pointer border-none shadow-sm font-semibold">
+            <button type="submit" className="px-4 py-1.5 bg-earth hover:opacity-90 text-white text-xs font-bold rounded-lg cursor-pointer border-none shadow-sm font-semibold">
               Publish Article
             </button>
           </form>
@@ -2806,7 +2845,7 @@ function BlogWorkspace({ featuredActive, mentorId, mentorName, onOpenUpgradeModa
             {articles.length > 0 ? (
               <div className="space-y-3 max-h-[30vh] overflow-y-auto pr-2 custom-scrollbar">
                 {articles.map(art => (
-                  <div key={art.id} className="bg-white p-3 rounded-xl border border-lazure-rose/15 flex justify-between items-start gap-4">
+                  <div key={art.id} className="bg-cream p-3 rounded-xl border border-lazure-rose/15 flex justify-between items-start gap-4">
                     <div className="space-y-1 text-left">
                       <p className="text-sm font-bold text-waldorf-primary">{art.title}</p>
                       <p className="text-[10px] text-waldorf-outline">{new Date(art.timestamp).toLocaleDateString()} – Author: {art.author}</p>

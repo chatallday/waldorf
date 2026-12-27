@@ -1,0 +1,388 @@
+[
+  {
+    "id": "parents",
+    "n": "I.",
+    "t": "For parents",
+    "l": "Where to start, and what to read next.",
+    "b": [
+      [
+        "You Are Your Child's First Teacher",
+        "Rahima Baldwin Dancy",
+        "The most recommended first Waldorf book. Birth to age 6.",
+        "Start here",
+        "1607743027"
+      ],
+      [
+        "Beyond the Rainbow Bridge",
+        "Barbara Patterson & Pamela Bradley",
+        "Gentle parenting through rhythm and simple toys. Birth to 7.",
+        "Second book",
+        "0964783231"
+      ],
+      [
+        "Simplicity Parenting",
+        "Kim John Payne",
+        "Raise calmer, happier kids with less stuff and a simpler schedule.",
+        "All parents",
+        "0345507975"
+      ],
+      [
+        "Heaven on Earth",
+        "Sharifa Oppenheimer",
+        "The practical home handbook: rhythm, festivals and a beautiful home.",
+        "Home rhythm",
+        "0880105666"
+      ],
+      [
+        "Free to Learn",
+        "Lynne Oldfield",
+        "What lies behind the Waldorf kindergarten.",
+        "Early childhood",
+        "1907359133"
+      ],
+      [
+        "Understanding Waldorf Education: Teaching from the Inside Out",
+        "Jack Petrash",
+        "A clear tour of what happens in every grade.",
+        "School-age parents",
+        "0876592469"
+      ],
+      [
+        "Waldorf Parenting Handbook",
+        "Lois Cusick",
+        "Child development and education from anthroposophical sources, for parents.",
+        "Parents & teachers",
+        "0916786757"
+      ],
+      [
+        "School as a Journey",
+        "Torin Finser",
+        "One class teacher and his class, Grade 1 through 8.",
+        "School life",
+        "0880103892"
+      ],
+      [
+        "Waldorf Education: A Family Guide",
+        "Pamela Johnson Fenner, ed.",
+        "Child development, curriculum, festivals and choosing a school.",
+        "Family reference",
+        "0964783266"
+      ],
+      [
+        "Seven Times the Sun",
+        "Shea Darian",
+        "The rhythms of the day, with songs and verses.",
+        "Daily rhythm",
+        "0967571308"
+      ],
+      [
+        "All Year Round",
+        "Druitt, Fynes-Clinton & Rowling",
+        "Seasonal and festival crafts, songs and verses.",
+        "Festivals",
+        "1869890477"
+      ],
+      [
+        "Between Form and Freedom",
+        "Betty Staley",
+        "A guide to the teenage years.",
+        "Parents of teens",
+        "1903458897"
+      ],
+      [
+        "Working with Anxious, Nervous, and Depressed Children",
+        "Henning Köhler",
+        "A compassionate guide for children who struggle.",
+        "Parents & teachers",
+        "1888365285"
+      ],
+      [
+        "The Genius of Play",
+        "Sally Jenkinson",
+        "The case for free, imaginative play.",
+        "Play",
+        "1903458048"
+      ],
+      [
+        "Children at Play",
+        "Heidi Britz-Crecelius",
+        "On the role of free, imaginative play in the child's growth.",
+        "Teachers & parents",
+        "0892816295"
+      ],
+      [
+        "Waldorf Early Childhood Education: An Introductory Reader",
+        "Shannon Honigblum, ed.",
+        "Essays on the child, the daily rhythm, storytelling and the kindergarten. A foundation for families and teachers.",
+        "Parents & teachers",
+        "1936849372"
+      ]
+    ]
+  },
+  {
+    "id": "first",
+    "n": "II.",
+    "t": "Five must-reads for parents and teachers",
+    "l": "If you read nothing else, start with these five.",
+    "first": 1,
+    "b": [
+      [
+        "Waldorf Parenting Handbook",
+        "Lois Cusick",
+        "Child development and education from anthroposophical sources, for parents.",
+        "Parents & teachers",
+        "0916786757"
+      ],
+      [
+        "Raising Sound Sleepers",
+        "Adam Blanning",
+        "Practical guidance on sleep, senses and calming rhythms for children of all ages.",
+        "Parents & teachers",
+        "1782508422"
+      ],
+      [
+        "Working with Anxious, Nervous, and Depressed Children",
+        "Henning Köhler",
+        "A compassionate guide for children who struggle.",
+        "Parents & teachers",
+        "1888365285"
+      ],
+      [
+        "Understanding Deeper Developmental Needs",
+        "Adam Blanning",
+        "Looks beneath challenging behaviour to what a child really needs.",
+        "Parents & teachers",
+        "158420950X"
+      ],
+      [
+        "Healing Stories for Challenging Behaviour",
+        "Susan Perrow",
+        "Therapeutic stories and a story-making model for difficult behaviour.",
+        "Parents & teachers",
+        "1903458781"
+      ]
+    ]
+  },
+  {
+    "id": "both",
+    "n": "III.",
+    "t": "For parents and teachers",
+    "l": "Books that serve the whole circle around the child.",
+    "b": [
+      [
+        "An A-Z Collection of Behaviour Tales",
+        "Susan Perrow",
+        "42 illustrated tales from Angry Ant to Zestless Zebra, for ages 3 to 9.",
+        "Parents & teachers",
+        "1907359869"
+      ],
+      [
+        "You're Not the Boss of Me!",
+        "Ruth Ker, ed. (WECAN)",
+        "Understanding the six- and seven-year-old transformation.",
+        "Parents & teachers",
+        "0972223886"
+      ],
+      [
+        "Child Development Year by Year",
+        "WECAN, ed. Holly Koteen-Soulé",
+        "A short guide to each year of life from birth to seven. Sold by WECAN, not Amazon.",
+        "Parents & teachers",
+        "https://store.waldorfearlychildhood.org/products/child-development-year-by-year-individual-copy",
+        [
+          "Read free online",
+          "https://waldorfearlychildhood.org/parents-and-families/child-development-year-by-year/"
+        ]
+      ],
+      [
+        "A Child's Seasonal Treasury",
+        "Betty Jones",
+        "Songs, verses, crafts and recipes through the seasons.",
+        "Parents & teachers",
+        "1936849461"
+      ],
+      [
+        "Understanding Waldorf Education: Teaching from the Inside Out",
+        "Jack Petrash",
+        "A clear tour of what happens in every grade.",
+        "Parents",
+        "0876592469"
+      ]
+    ]
+  },
+  {
+    "id": "teachers",
+    "n": "IV.",
+    "t": "For teachers",
+    "l": "The essential shelf.",
+    "b": [
+      [
+        "The Kingdom of Childhood",
+        "Rudolf Steiner",
+        "Seven Torquay lectures from 1924. An ideal second Steiner text.",
+        "Steiner",
+        "0880104023"
+      ],
+      [
+        "The First Seven Years: Physiology of Childhood",
+        "Edmond Schoorel",
+        "How the body develops in early childhood and what that means for education.",
+        "Teachers",
+        "0945803680"
+      ],
+      [
+        "Difficult Children: There Is No Such Thing",
+        "Henning Köhler",
+        "A teacher's guide to seeing behaviour in a new light.",
+        "Teachers",
+        "1888365447"
+      ],
+      [
+        "Work and Play in Early Childhood",
+        "Freya Jaffke",
+        "Stages of development and practical early childhood advice: rhythm, play, imitation.",
+        "Teachers",
+        "0863152279"
+      ],
+      [
+        "The Foundations of Human Experience",
+        "Rudolf Steiner",
+        "The deepest education text, given to the first Waldorf teachers.",
+        "Deep study",
+        "0880103922"
+      ],
+      [
+        "Waldorf Education: Rudolf Steiner's Ideas in Practice",
+        "Christopher Clouder & Martyn Rawson",
+        "A clear overview of the Waldorf curriculum and child development.",
+        "Overview",
+        "0880104600"
+      ],
+      [
+        "Education Towards Freedom",
+        "Frans Carlgren",
+        "A survey of Waldorf schools worldwide.",
+        "Overview",
+        "0863156517"
+      ],
+      [
+        "Phases of Childhood",
+        "Bernard Lievegoed",
+        "The three great phases of childhood in detail.",
+        "Development",
+        "0863154816"
+      ],
+      [
+        "Lighting Fires",
+        "Jørgen Smit",
+        "The teacher's inner development through meditation.",
+        "Inner work",
+        "1869890450"
+      ],
+      [
+        "A Guide to Child Health",
+        "Michaela Glöckler & Wolfgang Goebel",
+        "An anthroposophic medical reference for families and schools.",
+        "Health",
+        "0863159672"
+      ],
+      [
+        "Waldorf Early Childhood Education: An Introductory Reader",
+        "Shannon Honigblum, ed.",
+        "Essays on the child, the daily rhythm, storytelling and the kindergarten. A foundation for families and teachers.",
+        "Parents & teachers",
+        "1936849372"
+      ],
+      [
+        "Guidelines for Observing School Readiness",
+        "WECAN",
+        "How to look at whether a child is ready for grade school. Sold by WECAN, not Amazon.",
+        "Teachers",
+        "https://store.waldorfearlychildhood.org/products/guidelines-for-observing-school-readiness-brochure-bundle-of-5",
+        [
+          "Read free PDF",
+          "https://waldorfearlychildhood.org/wp-content/uploads/2022/08/Guidelines-for-Observing-School-Readiness.pdf"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "home",
+    "n": "V.",
+    "t": "For homeschoolers",
+    "l": "Curriculum and daily support.",
+    "b": [
+      [
+        "The Christopherus Waldorf Curriculum Overview for Homeschoolers",
+        "Donna Simmons",
+        "A guide to the whole K-8 flow of Waldorf education at home.",
+        "Homeschool",
+        "B0DN1N78GP"
+      ],
+      [
+        "Waldorf Essentials Homeschool Curriculum",
+        "Melisa Nielsen",
+        "A Waldorf-inspired homeschool curriculum with planning help and coaching for families.",
+        "Homeschool",
+        "https://www.waldorfessentials.com/waldorfhomeschool"
+      ],
+      [
+        "Wondergarten",
+        "Lisa Santa Cruz",
+        "A non-academic, seasonal early childhood curriculum of stories, songs, crafts and recipes for ages 3 to 5.",
+        "Homeschool",
+        "https://wondergarten.net/pages/explore-our-curriculum"
+      ]
+    ]
+  },
+  {
+    "id": "steiner",
+    "n": "VI.",
+    "t": "Steiner's core works",
+    "l": "The roots of the whole tree. Read slowly.",
+    "b": [
+      [
+        "The Philosophy of Freedom",
+        "Rudolf Steiner",
+        "His philosophical cornerstone, in the Michael Wilson translation (CW 4).",
+        "Philosophy",
+        "1855842661"
+      ],
+      [
+        "Theosophy",
+        "Rudolf Steiner",
+        "The most accessible entry to his worldview (CW 9).",
+        "Start here",
+        "0880103736"
+      ],
+      [
+        "How to Know Higher Worlds",
+        "Rudolf Steiner",
+        "A handbook for inner development (CW 10).",
+        "Inner work",
+        "0880103728"
+      ],
+      [
+        "The Foundations of Human Experience (Study of Man)",
+        "Rudolf Steiner",
+        "Fourteen lectures to the first Waldorf teachers, 1919 (CW 293).",
+        "Deep study",
+        "0880103922"
+      ],
+      [
+        "An Outline of Esoteric Science",
+        "Rudolf Steiner",
+        "The fullest single statement of his teaching (CW 13).",
+        "Deep study",
+        "0880104090"
+      ],
+      [
+        "Christianity as Mystical Fact",
+        "Rudolf Steiner",
+        "The Christ event through spiritual science (CW 8).",
+        "Deep study",
+        "0880104368"
+      ]
+    ]
+  }
+]

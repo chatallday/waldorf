@@ -17,6 +17,16 @@ const ResourcesPanel = React.lazy(() => import('./components/ResourcesPanel').th
 import { getVerseOfTheDay, getMentors, submitSponsorInquiry, logSponsorPayment } from './services/workflowService';
 import { Mentor } from './data/mentors';
 import { getCurrentCOTSIndex, DAILY_DATA, SPLASH_VERSES, COTS_VERSES } from './data/dailyData';
+import {
+  DEFAULT_PRIVACY,
+  DEFAULT_TERMS,
+  DEFAULT_COOKIES,
+  DEFAULT_DISCLAIMER,
+  DEFAULT_ABOUT,
+  DEFAULT_AFFILIATE_DISCLOSURE,
+  DEFAULT_ACCURACY_DISCLAIMER,
+  readPolicyText,
+} from './data/policyDefaults';
 
 // Local ErrorBoundary for ResourcesPanel to prevent app-wide crashes
 interface ResourcesErrorBoundaryProps {
@@ -40,7 +50,7 @@ class ResourcesErrorBoundary extends React.Component<ResourcesErrorBoundaryProps
           <div className="text-3xl mb-4">📚</div>
           <h2 className="text-xl font-semibold text-ink mb-2">Resources Temporarily Unavailable</h2>
           <p className="text-ink-soft mb-4">We're having trouble loading resources. Please try again later.</p>
-          <button onClick={() => window.location.reload()} className="px-4 py-2 bg-sage text-white rounded-xl hover:bg-sage-dark transition-colors">
+          <button onClick={() => window.location.reload()} className="px-4 py-2 bg-sage-strong text-white rounded-xl hover:opacity-90 transition-colors">
             Reload Page
           </button>
         </div>
@@ -50,17 +60,21 @@ class ResourcesErrorBoundary extends React.Component<ResourcesErrorBoundaryProps
   }
 }
 
-const DEFAULT_PRIVACY = `Privacy Policy for The Waldorf Path\n\nLast updated: July 2026\n\nAt The Waldorf Path, we take the privacy of our directory guides and visitors seriously.\n\n1. Information We Collect\nWe collect email addresses only when profile claims or sponsor inquiries are initiated.\n\n2. Messaging and Inquiries\nSeeker inquiry messages and contact logs are stored securely. We do not sell or share personal contact information.\n\n3. System Logs & Security\nAccess to the admin back-office is strictly password-protected. All credentials and configuration keys are stored in secure formats.`;
-
-const DEFAULT_TERMS = `Terms & Conditions for The Waldorf Path\n\nLast updated: July 2026\n\nBy claiming a profile or using this directory, you agree to:\n\n1. Directory Listings & Claiming\nProvide accurate credentials when claiming guide profiles.\n\n2. Acceptable Conduct\nRespect our members and avoid spamming. All messages must represent genuine inquiries.\n\n3. Subscriptions & Billing\nUpgrade packages are billed on recurring cycles.`;
-
-const DEFAULT_COOKIES = `Cookies & Local Storage Policy\n\nLast updated: July 2026\n\nThe Waldorf Path uses essential local storage to save custom API key configurations and session states. No tracking or promotional profiling cookies are deployed.`;
-
-const DEFAULT_DISCLAIMER = `Disclaimer\n\nThe Waldorf Path is an independent educational resource created to support families, educators, and anyone interested in Waldorf-inspired education. It is not affiliated with, endorsed by, sponsored by, or officially connected to Waldorf®, Rudolf Steiner organizations, the Association of Waldorf Schools of North America (AWSNA), or any other Waldorf or Steiner organization. All trademarks and registered trademarks remain the property of their respective owners and are used for identification purposes only.`;
-
-const DEFAULT_ABOUT = `About Us\n\nThe Waldorf Path was woven together by three women — Romy, a certified early-childhood Waldorf educator; Elody, a soon-to-be Waldorf handwork teacher; and Nina, a mother whose three children grew up in the warmth of the Waldorf home and school. We come from different paths and different places, but we cherish the same deep conviction: that the wisdom living in Waldorf education deserves to be found, loved, and carried forward by as many families as possible.\n\nOur Mission\nThe Directory is our gift to your Waldorf path.`;
-
 type NavTab = 'home' | 'directory' | 'resources' | 'profile' | 'documents' | 'coming-soon';
+
+type PolicyModal = 'privacy' | 'terms' | 'cookies' | 'sponsor' | 'pwa' | 'about' | 'disclaimer' | 'affiliate' | 'accuracy';
+
+function loadPolicyTexts() {
+  return {
+    privacy: readPolicyText('SITE_POLICY_PRIVACY', DEFAULT_PRIVACY),
+    terms: readPolicyText('SITE_POLICY_TERMS', DEFAULT_TERMS),
+    cookies: readPolicyText('SITE_POLICY_COOKIES', DEFAULT_COOKIES),
+    disclaimer: readPolicyText('SITE_POLICY_DISCLAIMER', DEFAULT_DISCLAIMER),
+    affiliate: readPolicyText('SITE_POLICY_AFFILIATE', DEFAULT_AFFILIATE_DISCLOSURE),
+    accuracy: readPolicyText('SITE_POLICY_ACCURACY', DEFAULT_ACCURACY_DISCLAIMER),
+    about: DEFAULT_ABOUT,
+  };
+}
 
 const HEAD_PILLS = [
   { id: 'adult-ed', label: 'Adult Education & Training' },
@@ -164,7 +178,7 @@ function ThreePillarSection() {
       id: 'head' as const,
       label: 'HEAD',
       subtitle: 'Thinking',
-      color: '#dce8f5',
+      color: '#faf6ef',
       borderColor: '#2c4a6e',
       textColor: '#2c4a6e',
       icon: '',
@@ -176,7 +190,7 @@ Waldorf education seeks to awaken the child's thinking through imagination, stor
       id: 'heart' as const,
       label: 'HEART',
       subtitle: 'Feeling',
-      color: '#fdf0d0',
+      color: '#f2ece4',
       borderColor: '#7a4f1a',
       textColor: '#7a4f1a',
       icon: '',
@@ -188,7 +202,7 @@ The feeling life is nurtured through music, painting, storytelling, drama, and t
       id: 'hands' as const,
       label: 'HANDS',
       subtitle: 'Willing',
-      color: '#e8ede4',
+      color: '#ede3d4',
       borderColor: '#3a6b3e',
       textColor: '#3a6b3e',
       icon: '',
@@ -273,7 +287,7 @@ The will is cultivated through doing and through meaningful, practical work. Bak
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-ink/40 backdrop-blur-sm"
             onClick={() => setOpenModal(null)}
             role="dialog"
             aria-modal="true"
@@ -281,17 +295,17 @@ The will is cultivated through doing and through meaningful, practical work. Bak
           >
             <div
               className="relative max-w-2xl w-full max-h-[85vh] overflow-y-auto rounded-2xl shadow-2xl p-8"
-              style={{ backgroundColor: pillars.find(p => p.id === openModal)?.color || '#fff' }}
+              style={{ backgroundColor: pillars.find(p => p.id === openModal)?.color || '#fdfbf7' }}
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 onClick={() => setOpenModal(null)}
-                className="absolute top-4 right-4 p-1 rounded-full hover:bg-black/10 transition-colors text-ink-soft"
+                className="absolute top-4 right-4 p-1 rounded-full hover:bg-beige transition-colors text-ink-soft"
                 aria-label="Close modal"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
               </button>
-              <div className="prose prose-invert max-w-none">
+              <div className="prose max-w-none">
                 <h2 className="text-2xl md:text-3xl font-serif font-semibold mb-4" style={{ color: pillars.find(p => p.id === openModal)?.textColor }}>
                   {pillars.find(p => p.id === openModal)?.label} — {pillars.find(p => p.id === openModal)?.subtitle}
                 </h2>
@@ -308,7 +322,7 @@ The will is cultivated through doing and through meaningful, practical work. Bak
 }
 
 // ── Coming Soon Landing Page Component ──
-function ComingSoonPage() {
+function ComingSoonPage({ onOpenPolicy }: { onOpenPolicy?: (modal: 'privacy' | 'terms') => void }) {
   const [email, setEmail] = React.useState('');
   const [submitted, setSubmitted] = React.useState(false);
   const [error, setError] = React.useState('');
@@ -334,11 +348,11 @@ function ComingSoonPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-sage-pale via-mist to-sage-light p-6">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-cream via-cream-soft to-beige p-6">
       <div className="w-full max-w-md">
         {/* Logo/Brand */}
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-24 h-24 rounded-2xl mx-auto mb-6" style={{ background: 'linear-gradient(135deg, #7a8c6e 0%, #5a6b4e 100%)' }}>
+          <div className="inline-flex items-center justify-center w-24 h-24 rounded-2xl mx-auto mb-6" style={{ background: 'linear-gradient(135deg, #8b6f52 0%, #6b4f32 100%)' }}>
             <span className="text-3xl" aria-hidden="true">🍃</span>
           </div>
           <h1 className="text-3xl md:text-4xl font-serif text-ink font-semibold mb-2">The Waldorf Path</h1>
@@ -346,9 +360,9 @@ function ComingSoonPage() {
         </div>
 
         {/* Coming Soon Card */}
-        <div className="bg-white/80 backdrop-blur-xl border border-border/50 rounded-2xl p-8 shadow-xl">
+        <div className="bg-cream/80 backdrop-blur-xl border border-border/50 rounded-2xl p-8 shadow-xl">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-sage-pale text-sage rounded-full text-sm font-bold uppercase tracking-wider mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-2 bg-beige text-[#3a6b3e] rounded-full text-sm font-bold uppercase tracking-wider mb-4">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sage opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-sage"></span>
@@ -372,32 +386,32 @@ function ComingSoonPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="w-full px-5 py-3.5 bg-white border border-border rounded-xl outline-none focus:border-sage focus:ring-2 focus:ring-sage/10 transition-all text-ink placeholder-ink-soft/50"
+                  className="w-full px-5 py-3.5 bg-cream border border-border rounded-xl outline-none focus:border-sage focus:ring-2 focus:ring-sage/10 transition-all text-ink placeholder-ink-soft/80"
                   autoComplete="email"
                   required
                 />
               </div>
               {error && (
-                <p className="text-sm text-coral text-center">{error}</p>
+                <p className="text-sm text-red-700 text-center">{error}</p>
               )}
               <button
                 type="submit"
-                className="w-full py-3.5 bg-sage text-white font-bold rounded-xl hover:opacity-90 transition-opacity shadow-md focus:outline-none focus:ring-2 focus:ring-sage/50 focus:ring-offset-2"
+                className="w-full py-3.5 bg-sage-strong text-white font-bold rounded-xl hover:opacity-90 transition-opacity shadow-md focus:outline-none focus:ring-2 focus:ring-sage/50 focus:ring-offset-2"
               >
                 Notify Me
               </button>
-              <p className="text-xs text-ink-soft/60 text-center">We respect your privacy. No spam, ever.</p>
+              <p className="text-xs text-ink-soft/80 text-center">We respect your privacy. No spam, ever.</p>
             </form>
           ) : (
             <div className="text-center py-4">
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-100 text-green-600 mx-auto mb-4">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-beige text-[#3a6b3e] mx-auto mb-4">
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
               </div>
               <h3 className="text-xl font-serif text-ink font-semibold mb-2">You're on the List!</h3>
               <p className="text-ink-soft mb-6">We'll notify you as soon as The Waldorf Path launches.</p>
               <button
                 onClick={() => setSubmitted(false)}
-                className="text-sm text-sage font-bold hover:text-sage-dark underline"
+                className="text-sm text-sage font-bold hover:text-earth-strong underline"
               >
                 Different email?
               </button>
@@ -406,12 +420,12 @@ function ComingSoonPage() {
         </div>
 
         {/* Footer Links */}
-        <div className="flex justify-center gap-6 mt-8 text-xs text-ink-soft/60">
-          <a href="#" className="hover:text-sage transition-colors">Privacy</a>
+        <div className="flex justify-center gap-6 mt-8 text-xs text-ink-soft/80">
+          <button type="button" onClick={() => onOpenPolicy?.('privacy')} className="hover:text-sage transition-colors cursor-pointer border-none bg-transparent">Privacy</button>
           <span>•</span>
-          <a href="#" className="hover:text-sage transition-colors">Terms</a>
+          <button type="button" onClick={() => onOpenPolicy?.('terms')} className="hover:text-sage transition-colors cursor-pointer border-none bg-transparent">Terms</button>
           <span>•</span>
-          <a href="#" className="hover:text-sage transition-colors">Contact</a>
+          <a href="mailto:thewaldorfpath@gmail.com" className="hover:text-sage transition-colors">Contact</a>
         </div>
       </div>
     </div>
@@ -430,8 +444,12 @@ export default function App() {
   const [cotsIndex, setCotsIndex] = React.useState(getCurrentCOTSIndex());
   const [showBackToTop, setShowBackToTop] = React.useState(false);
 
-  const [policyModal, setPolicyModal] = React.useState<'privacy' | 'terms' | 'cookies' | 'sponsor' | 'pwa' | 'about' | 'disclaimer' | null>(null);
-  const [policyTexts, setPolicyTexts] = React.useState({ privacy: DEFAULT_PRIVACY, terms: DEFAULT_TERMS, cookies: DEFAULT_COOKIES, disclaimer: DEFAULT_DISCLAIMER, about: DEFAULT_ABOUT });
+  const [policyModal, setPolicyModal] = React.useState<PolicyModal | null>(null);
+  const [policyTexts, setPolicyTexts] = React.useState(loadPolicyTexts);
+  const openPolicyModal = (modal: PolicyModal) => {
+    setPolicyTexts(loadPolicyTexts());
+    setPolicyModal(modal);
+  };
 
   const [deferredPrompt, setDeferredPrompt] = React.useState<any>(null);
   const [isInstallable, setIsInstallable] = React.useState(false);
@@ -598,20 +616,20 @@ React.useEffect(() => {
   ];
 
   return (
-    <React.Suspense fallback={<div className="min-h-screen bg-[#080c0b] grid place-items-center text-white/30 font-mono text-xs">Loading cinematic…</div>}>
-      <div className="min-h-screen flex flex-col bg-mist text-ink">
+    <React.Suspense fallback={<div className="min-h-screen bg-cream grid place-items-center text-ink-soft font-mono text-xs">Loading cinematic…</div>}>
+      <div className="min-h-screen flex flex-col bg-cream text-ink">
         <Toaster position="top-right" />
 
 {/* ── DAILY SPLASH ── */}
       <AnimatePresence>
         {showSplash && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -30 }} transition={{ duration: 0.5 }}
-            className="fixed inset-0 z-[1000] overflow-y-auto py-10 px-4" style={{ backgroundColor: dailyGift.colourBg }}
+            className="fixed inset-0 z-[1000] overflow-y-auto py-10 px-4 bg-cream"
             role="dialog"
             aria-modal="true"
             aria-labelledby="splash-title"
             aria-describedby="splash-desc">
-            <div className="max-w-[540px] w-full mx-auto bg-white border border-border rounded-2xl shadow-xl overflow-hidden mb-6">
+            <div className="max-w-[540px] w-full mx-auto bg-cream border border-border rounded-2xl shadow-xl overflow-hidden mb-6">
               <div className="h-[6px] w-full" style={{ backgroundColor: dailyGift.colourHex }} />
               <div className="p-8">
                 <div className="text-[12px] font-bold tracking-[0.18em] uppercase text-sage mb-2 flex items-center gap-1">
@@ -627,7 +645,7 @@ React.useEffect(() => {
                     { icon: '', label: 'Grain', value: dailyGift.grain },
                     { icon: dailyGift.activityIcon, label: 'Activity', value: dailyGift.activity },
                   ].map((item, i) => (
-                    <div key={i} className="border border-border/40 rounded-xl p-3 text-center" style={{ backgroundColor: dailyGift.colourBg }}>
+                    <div key={i} className="border border-border/60 rounded-xl p-3 text-center bg-beige/60">
                       <span className="text-xl block mb-1" aria-hidden="true">{item.icon}</span>
                       <span className="text-[11px] font-bold uppercase tracking-widest text-ink-soft block mb-1">{item.label}</span>
                       <span className="font-serif text-sm font-semibold text-ink block">{item.value}</span>
@@ -636,14 +654,14 @@ React.useEffect(() => {
                 </div>
                 <div className="border-t border-border/40 my-5" />
                 <div className="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-soft mb-2">Today's Waldorf Verse</div>
-                <div className="text-sm font-semibold text-earth mb-2">{splashVerse.moment}</div>
+                <div className="text-sm font-semibold text-earth-strong mb-2">{splashVerse.moment}</div>
                 <div className="font-serif text-lg italic leading-relaxed text-ink p-4 bg-earth-pale/40 border-l-3 border-gold rounded-r-lg mb-4 whitespace-pre-line text-left">{splashVerse.text}</div>
                 <div className="border-t border-border/40 my-5" />
                 <div className="text-[11px] font-bold tracking-[0.14em] uppercase text-ink-soft mb-2">This Week's Calendar of the Soul</div>
-                <div className="text-sm font-semibold text-earth mb-2">{currentCotsVerse.title} · Verse {currentCotsVerse.num} of 52</div>
-                <div className="font-serif text-[17px] italic leading-relaxed text-ink p-4 bg-sage-pale/40 border-l-3 border-sage rounded-r-lg mb-6 whitespace-pre-line text-left">{currentCotsVerse.english}</div>
+                <div className="text-sm font-semibold text-earth-strong mb-2">{currentCotsVerse.title} · Verse {currentCotsVerse.num} of 52</div>
+                <div className="font-serif text-[17px] italic leading-relaxed text-ink p-4 bg-beige/60 border-l-3 border-sage rounded-r-lg mb-6 whitespace-pre-line text-left">{currentCotsVerse.english}</div>
                 <button onClick={() => setShowSplash(false)}
-                  className="w-full py-4 bg-gradient-to-r from-sage to-sage-light hover:opacity-90 text-white border-none rounded-xl font-serif text-lg font-medium cursor-pointer tracking-wide transition-opacity">
+                  className="w-full py-4 bg-sage-strong hover:opacity-90 text-white border-none rounded-xl font-serif text-lg font-medium cursor-pointer tracking-wide transition-opacity">
                   Enter The Waldorf Path →
                 </button>
               </div>
@@ -654,24 +672,24 @@ React.useEffect(() => {
 
 {/* ── HOMEPAGE HEADER WITH FULL COVER ── */}
       {activeView === 'home' && (
-        <header className="relative bg-gradient-to-b from-sage-strong via-sage to-sage-light text-white pb-8">
+        <header className="relative bg-gradient-to-b from-beige via-cream-soft to-cream text-ink pb-8 border-b border-border/60">
           <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-sage-light rounded-full opacity-10 blur-xl translate-x-20 -translate-y-20" />
+            <div className="absolute top-0 right-0 w-[300px] h-[300px] bg-beige-deep rounded-full opacity-20 blur-xl translate-x-20 -translate-y-20" />
           </div>
           <div className="w-full relative">
             <img src="/waldorf-path-cover-19oct26.jpeg" alt="The Waldorf Path" className="w-full h-auto block" />
           </div>
           <div className="max-w-2xl mx-auto px-6 text-center relative z-10 pt-16 pb-8">
             {/* Steiner Bio in Header - Homepage Only */}
-            <div className="font-serif text-base text-white/90 leading-relaxed space-y-3 text-left max-w-3xl mx-auto">
-              <p className="font-bold text-white">
-                <strong className="text-white">Rudolf Steiner (1861–1925)</strong> — philosopher, scientist, artist, and founder of Waldorf education. He completed a doctorate in philosophy, edited Goethe's scientific writings, and lectured over 6,000 times across Europe.
+            <div className="font-serif text-base text-ink-soft leading-relaxed space-y-3 text-left max-w-3xl mx-auto">
+              <p className="font-bold text-ink">
+                <strong className="text-ink">Rudolf Steiner (1861–1925)</strong> — philosopher, scientist, artist, and founder of Waldorf education. He completed a doctorate in philosophy, edited Goethe's scientific writings, and lectured over 6,000 times across Europe.
               </p>
               <p>
-                On <strong className="text-white">7 September 1919</strong>, Steiner opened the first Waldorf school in Stuttgart at the request of Emil Molt for the children of his factory workers. It was radical: no distinction between rich and poor, art woven through every lesson, teachers with freedom to teach.
+                On <strong className="text-ink">7 September 1919</strong>, Steiner opened the first Waldorf school in Stuttgart at the request of Emil Molt for the children of his factory workers. It was radical: no distinction between rich and poor, art woven through every lesson, teachers with freedom to teach.
               </p>
               <p>
-                Today there are over <strong className="text-white">1,200 Waldorf schools</strong> and <strong className="text-white">2,000 kindergartens</strong> worldwide, carrying forward Steiner's vision of education that nurtures the whole child — head, heart, and hands.
+                Today there are over <strong className="text-ink">1,200 Waldorf schools</strong> and <strong className="text-ink">2,000 kindergartens</strong> worldwide, carrying forward Steiner's vision of education that nurtures the whole child — head, heart, and hands.
               </p>
             </div>
           </div>
@@ -680,15 +698,15 @@ React.useEffect(() => {
 
       {/* ── NON-HOME TABS: HALFCOVER IMAGE ── */}
       {activeView !== 'home' && (
-        <header className="relative bg-gradient-to-b from-sage-strong via-sage to-sage-light text-white pb-8">
+        <header className="relative bg-gradient-to-b from-beige via-cream-soft to-cream text-ink pb-8 border-b border-border/60">
           <div className="w-full relative">
             <img src="/The Waldorf Path cover crop 29oct26.jpeg" alt="The Waldorf Path" className="w-full h-auto block" />
           </div>
         </header>
       )}
 
-      {/* ── WIKI SEARCH SECTION (Dark Green) - All Tabs ── */}
-      <section className="bg-sage-strong py-6">
+      {/* ── WIKI SEARCH SECTION (Cream/Beige) - All Tabs ── */}
+      <section className="bg-beige py-6 border-y border-border/50">
         <div className="max-w-2xl mx-auto px-6">
           <GlobalSearchBar onNavigate={handleGlobalNavigate} />
         </div>
@@ -708,13 +726,13 @@ React.useEffect(() => {
             <motion.div key="home" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }} className="space-y-6">
               {/* Featured Mentors Scrolling */}
 {featuredMentors.length > 0 && (
-                <div className="watercolor-card p-4 bg-white/70 overflow-hidden relative">
+                <div className="watercolor-card p-4 bg-cream/70 overflow-hidden relative">
                   <p className="text-[10px] font-bold uppercase tracking-widest text-sage mb-2">⭐ Featured Mentors</p>
                   <div className="relative w-full overflow-hidden whitespace-nowrap py-1">
                     <div className="inline-block animate-marquee hover:pause whitespace-nowrap">
                       {featuredMentors.map((m, idx) => (
                         <button key={`fm-${idx}`} onClick={() => handleGlobalNavigate('directory', { mentorId: m.id })}
-                          className="inline-flex items-center gap-2 bg-[#fbf9f4] border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-sage-pale transition-all cursor-pointer select-none">
+                          className="inline-flex items-center gap-2 bg-cream-soft border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-beige transition-all cursor-pointer select-none">
                           <img src={m.photoUrl} alt={m.name} className="w-5 h-5 rounded-full object-cover border border-border shrink-0" />
                           <span className="text-ink font-serif font-semibold text-xs">{m.name}</span>
                           <span className="text-[10px] text-ink-soft italic">• {m.specialties.slice(0, 1).join(', ')}</span>
@@ -724,7 +742,7 @@ React.useEffect(() => {
                     <div className="inline-block animate-marquee hover:pause whitespace-nowrap" aria-hidden="true">
                       {featuredMentors.map((m, idx) => (
                         <button key={`fm-dup-${idx}`} onClick={() => handleGlobalNavigate('directory', { mentorId: m.id })}
-                          className="inline-flex items-center gap-2 bg-[#fbf9f4] border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-sage-pale transition-all cursor-pointer select-none">
+                          className="inline-flex items-center gap-2 bg-cream-soft border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-beige transition-all cursor-pointer select-none">
                           <img src={m.photoUrl} alt={m.name} className="w-5 h-5 rounded-full object-cover border border-border shrink-0" />
                           <span className="text-ink font-serif font-semibold text-xs">{m.name}</span>
                           <span className="text-[10px] text-ink-soft italic">• {m.specialties.slice(0, 1).join(', ')}</span>
@@ -737,13 +755,13 @@ React.useEffect(() => {
 
               {/* Sponsors Ticker */}
               {sponsors.length > 0 && (
-                <div className="watercolor-card p-4 bg-white/70 overflow-hidden relative">
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-[#8a7040] mb-2">Featured Sponsors & Partners</p>
+                <div className="watercolor-card p-4 bg-cream/70 overflow-hidden relative">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-earth-strong mb-2">Featured Sponsors & Partners</p>
                   <div className="relative w-full overflow-hidden whitespace-nowrap py-1">
                     <div className="inline-block animate-marquee hover:pause whitespace-nowrap">
                       {sponsors.map((sp, idx) => (
                         <a key={`sp-${idx}`} href={sp.link} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-[#fbf9f4] border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-sage-pale transition-all select-none cursor-pointer">
+                          className="inline-flex items-center gap-2 bg-cream-soft border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-beige transition-all select-none cursor-pointer">
                           <img src={sp.logoUrl} alt={sp.name} className="w-5 h-5 rounded-full object-cover border border-border shrink-0" />
                           <span className="text-ink font-serif font-semibold text-xs">{sp.name}</span>
                           <span className="text-[10px] text-ink-soft italic">• {sp.description}</span>
@@ -753,7 +771,7 @@ React.useEffect(() => {
                     <div className="inline-block animate-marquee hover:pause whitespace-nowrap" aria-hidden="true">
                       {sponsors.map((sp, idx) => (
                         <a key={`sp-dup-${idx}`} href={sp.link} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 bg-[#fbf9f4] border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-sage-pale transition-all select-none cursor-pointer">
+                          className="inline-flex items-center gap-2 bg-cream-soft border border-border rounded-full px-3 py-1.5 mr-3 text-sm hover:bg-beige transition-all select-none cursor-pointer">
                           <img src={sp.logoUrl} alt={sp.name} className="w-5 h-5 rounded-full object-cover border border-border shrink-0" />
                           <span className="text-ink font-serif font-semibold text-xs">{sp.name}</span>
                           <span className="text-[10px] text-ink-soft italic">• {sp.description}</span>
@@ -765,10 +783,10 @@ React.useEffect(() => {
               )}
 
               {/* Daily Verse */}
-              <div className="watercolor-card p-6 bg-sage-pale/40 border-sage-light/20 relative overflow-hidden">
-                <div className="absolute -top-4 -right-4 opacity-10 rotate-12 text-sage"><Leaf size={100} /></div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-earth mb-3">Daily Rhythm ({verse?.season || 'Spring'})</p>
-                <h2 className="text-xl text-sage mb-3 font-serif">{verse?.title || 'The Morning Sun'}</h2>
+              <div className="watercolor-card p-6 bg-beige/60 border-border/60 relative overflow-hidden">
+                <div className="absolute -top-4 right-4 opacity-10 rotate-12 text-[#3a6b3e]"><Leaf size={100} /></div>
+                <p className="text-[11px] font-bold uppercase tracking-widest text-earth-strong mb-3">Daily Rhythm ({verse?.season || 'Spring'})</p>
+                <h2 className="text-xl text-[#3a6b3e] mb-3 font-serif">{verse?.title || 'The Morning Sun'}</h2>
                 <p className="text-base italic text-ink/80 leading-relaxed font-serif whitespace-pre-line">{verse?.content || `"The morning sun is shining bright,\nIt fills the world with golden light."`}</p>
               </div>
 
@@ -817,7 +835,7 @@ React.useEffect(() => {
                 <ArticleViewer
                   filePath={selectedDocument.filePath}
                   title={selectedDocument.title}
-                  onBack={() => setSelectedDocument(null)}
+                  onBack={() => { setSelectedDocument(null); setActiveView('resources'); }}
                 />
               </React.Suspense>
             </motion.div>
@@ -826,7 +844,7 @@ React.useEffect(() => {
           {activeView === 'coming-soon' && (
             <motion.div key="coming-soon" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -15 }}
               className="w-full h-full">
-              <ComingSoonPage />
+              <ComingSoonPage onOpenPolicy={openPolicyModal} />
             </motion.div>
           )}
 </AnimatePresence>
@@ -838,22 +856,26 @@ React.useEffect(() => {
         <div className="flex justify-center gap-4 flex-wrap">
           <a href="https://www.thewaldorfpath.com" target="_blank" rel="noopener noreferrer" className="text-sage font-bold hover:underline border-none bg-transparent">The Waldorf Path ↗</a>
           <span>•</span>
-          <button onClick={() => setPolicyModal('privacy')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Privacy Policy</button>
+          <button onClick={() => openPolicyModal('privacy')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Privacy Policy</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('terms')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Terms & Conditions</button>
+          <button onClick={() => openPolicyModal('terms')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Terms & Conditions</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('cookies')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Cookies</button>
+          <button onClick={() => openPolicyModal('affiliate')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Affiliate Commissions Disclosure</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('disclaimer')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Disclaimer</button>
+          <button onClick={() => openPolicyModal('accuracy')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Accuracy-Verification Disclaimer</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('about')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">About Us</button>
+          <button onClick={() => openPolicyModal('cookies')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Cookies</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('pwa')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Install PWA</button>
+          <button onClick={() => openPolicyModal('disclaimer')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Disclaimer</button>
+          <span>•</span>
+          <button onClick={() => openPolicyModal('about')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">About Us</button>
+          <span>•</span>
+          <button onClick={() => openPolicyModal('pwa')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Install PWA</button>
         </div>
       </footer>
 
 {/* ── BOTTOM NAV ── */}
-      <nav className="fixed bottom-0 left-0 w-full bg-white/80 backdrop-blur-xl shadow-[0_-10px_35px_rgba(122,140,110,0.1)] flex flex-row justify-around items-center px-2 pb-5 pt-2 z-50 rounded-t-[24px] border-t border-border/50" role="navigation" aria-label="Bottom navigation">
+      <nav className="fixed bottom-0 left-0 w-full bg-cream/90 backdrop-blur-xl shadow-[0_-10px_35px_rgba(139,111,82,0.12)] flex flex-row justify-around items-center px-2 pb-5 pt-2 z-50 rounded-t-[24px] border-t border-border/50" role="navigation" aria-label="Bottom navigation">
 {[
           { id: 'home' as NavTab, label: 'Home', icon: Leaf },
           { id: 'directory' as NavTab, label: 'Directory', icon: Search },
@@ -862,7 +884,7 @@ React.useEffect(() => {
         ].map(({ id, label, icon: Icon }) => (
           <button key={id} onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); setRecommendedTags([]); setActiveView(id); }}
             className={`flex flex-col items-center justify-center min-w-[56px] py-1 transition-all duration-300 rounded-xl ${
-              activeView === id ? 'bg-sage-pale text-sage scale-105 shadow-sm font-semibold' : 'text-ink-soft hover:text-sage'
+              activeView === id ? 'bg-beige text-[#3a6b3e] scale-105 shadow-sm font-semibold' : 'text-ink-soft hover:text-[#3a6b3e]'
             }`}
             aria-label={label}
             aria-current={activeView === id ? 'page' : undefined}>
@@ -877,17 +899,21 @@ React.useEffect(() => {
         <div className="flex justify-center gap-4 flex-wrap">
           <a href="https://www.thewaldorfpath.com" target="_blank" rel="noopener noreferrer" className="text-sage font-bold hover:underline border-none bg-transparent">The Waldorf Path ↗</a>
           <span>•</span>
-          <button onClick={() => setPolicyModal('privacy')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Privacy Policy</button>
+          <button onClick={() => openPolicyModal('privacy')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Privacy Policy</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('terms')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Terms & Conditions</button>
+          <button onClick={() => openPolicyModal('terms')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Terms & Conditions</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('cookies')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Cookies</button>
+          <button onClick={() => openPolicyModal('affiliate')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Affiliate Commissions Disclosure</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('disclaimer')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Disclaimer</button>
+          <button onClick={() => openPolicyModal('accuracy')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Accuracy-Verification Disclaimer</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('about')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">About Us</button>
+          <button onClick={() => openPolicyModal('cookies')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Cookies</button>
           <span>•</span>
-          <button onClick={() => setPolicyModal('pwa')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Install PWA</button>
+          <button onClick={() => openPolicyModal('disclaimer')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Disclaimer</button>
+          <span>•</span>
+          <button onClick={() => openPolicyModal('about')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">About Us</button>
+          <span>•</span>
+          <button onClick={() => openPolicyModal('pwa')} className="hover:text-sage transition-colors cursor-pointer font-medium border-none bg-transparent">Install PWA</button>
         </div>
       </footer>
 
@@ -896,7 +922,7 @@ React.useEffect(() => {
         {showBackToTop && (
           <motion.button initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.8 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="fixed bottom-24 right-5 z-[100] p-3 bg-sage text-white rounded-full shadow-lg hover:bg-sage-dark transition-all cursor-pointer border-none"
+            className="fixed bottom-24 right-5 z-[100] p-3 bg-sage-strong text-white rounded-full shadow-lg hover:opacity-90 transition-all cursor-pointer border-none"
             aria-label="Scroll to top">
             <ArrowUp size={20} aria-hidden="true" />
           </motion.button>
@@ -905,13 +931,29 @@ React.useEffect(() => {
 
 {/* ── POLICY MODALS ── */}
       {policyModal && (
-        <div className="fixed inset-0 bg-[#1a2d1d]/40 backdrop-blur-sm z-[200] flex items-center justify-center p-4" onClick={() => setPolicyModal(null)} role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
-          <div className="bg-white border border-border rounded-[32px] max-w-lg w-full max-h-[85vh] overflow-y-auto p-8 shadow-2xl flex flex-col gap-6 custom-scrollbar text-ink" onClick={e => e.stopPropagation()}>
+        <div className="fixed inset-0 bg-ink/40 backdrop-blur-sm z-[200] flex items-center justify-center p-4" onClick={() => setPolicyModal(null)} role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+          <div className="bg-cream border border-border rounded-[32px] max-w-lg w-full max-h-[85vh] overflow-y-auto p-8 shadow-2xl flex flex-col gap-6 custom-scrollbar text-ink" onClick={e => e.stopPropagation()}>
             <div className="flex justify-between items-start">
               <h3 id="policy-modal-title" className="font-serif text-2xl text-ink font-semibold capitalize">
-                {policyModal === 'sponsor' ? 'Become a Sponsor' : policyModal === 'pwa' ? 'Install The Waldorf Path' : policyModal.charAt(0).toUpperCase() + policyModal.slice(1)}
+                {policyModal === 'sponsor'
+                  ? 'Become a Sponsor'
+                  : policyModal === 'pwa'
+                    ? 'Install The Waldorf Path'
+                    : policyModal === 'affiliate'
+                      ? 'Affiliate Commissions Disclosure'
+                      : policyModal === 'accuracy'
+                        ? 'Accuracy-Verification Disclaimer'
+                        : policyModal === 'privacy'
+                          ? 'Privacy Policy'
+                          : policyModal === 'terms'
+                            ? 'Terms & Conditions'
+                            : policyModal === 'cookies'
+                              ? 'Cookies & Local Storage'
+                              : policyModal === 'disclaimer'
+                                ? 'Disclaimer'
+                                : 'About Us'}
               </h3>
-              <button onClick={() => setPolicyModal(null)} className="p-2 hover:bg-sage-pale rounded-full transition-colors text-ink-soft cursor-pointer border-none bg-transparent" aria-label="Close modal"><X size={18} aria-hidden="true" /></button>
+              <button onClick={() => setPolicyModal(null)} className="p-2 hover:bg-beige rounded-full transition-colors text-ink-soft cursor-pointer border-none bg-transparent" aria-label="Close modal"><X size={18} aria-hidden="true" /></button>
             </div>
 
             {policyModal === 'sponsor' ? (
@@ -927,46 +969,46 @@ Choose your visibility level:
                 </div>
                 {!paymentSimulated ? (
                   <div className="space-y-4 border-t border-border pt-4">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-sage">Sponsorship Sign-Up</h4>
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-[#3a6b3e]">Sponsorship Sign-Up</h4>
                     <div>
                       <label className="block text-xs font-bold uppercase tracking-wider text-ink-soft mb-1">Select Ticker Tier</label>
                       <select value={sponsorTier} onChange={e => setSponsorTier(e.target.value)}
-                        className="w-full px-4 py-2 text-sm bg-white border border-border rounded-xl outline-none focus:border-sage">
+                        className="w-full px-4 py-2 text-sm bg-cream border border-border rounded-xl outline-none focus:border-sage">
                         <option value="$15/mo - Home Ticker Slot">$15/mo - Home Ticker Slot</option>
                         <option value="$35/mo - Ticker + Dedicated Highlight">$35/mo - Ticker + Dedicated Highlight</option>
                       </select>
                     </div>
                     <button onClick={handleSponsorStripeCheckout}
-                      className="w-full py-3 bg-[#6772e5] hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none">
+                      className="w-full py-3 bg-earth hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer font-sans border-none">
                       <CreditCard size={14} /> Stripe Checkout (${sponsorTier.split(' ')[0]})
                     </button>
                   </div>
                 ) : !sponsorSubmitted ? (
                   <form onSubmit={handleSponsorSubmit} className="space-y-4 border-t border-border pt-4">
-                    <div className="p-4 bg-green-50 border border-green-100 text-green-700 rounded-2xl text-xs flex gap-2 items-start">
+                    <div className="p-4 bg-beige/70 border border-border text-[#3a6b3e] rounded-2xl text-xs flex gap-2 items-start">
                       <span className="font-bold">✓</span>
                       <div><p className="font-bold font-sans">Payment Completed Successfully!</p><p className="mt-0.5 opacity-90 font-sans">Fill out the promotional details below.</p></div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-ink-soft mb-1">Sponsor Name</label>
-                        <input type="text" value={sponsorName} onChange={e => setSponsorName(e.target.value)} required placeholder="e.g. Sunbridge" className="w-full px-4 py-2.5 text-sm bg-white border border-border rounded-xl outline-none focus:border-sage" />
+                        <input type="text" value={sponsorName} onChange={e => setSponsorName(e.target.value)} required placeholder="e.g. Sunbridge" className="w-full px-4 py-2.5 text-sm bg-cream border border-border rounded-xl outline-none focus:border-sage" />
                       </div>
                       <div>
                         <label className="block text-xs font-bold uppercase tracking-wider text-ink-soft mb-1">Contact Email</label>
-                        <input type="email" value={sponsorEmail} onChange={e => setSponsorEmail(e.target.value)} required placeholder="sponsor@example.com" className="w-full px-4 py-2.5 text-sm bg-white border border-border rounded-xl outline-none focus:border-sage" />
+                        <input type="email" value={sponsorEmail} onChange={e => setSponsorEmail(e.target.value)} required placeholder="sponsor@example.com" className="w-full px-4 py-2.5 text-sm bg-cream border border-border rounded-xl outline-none focus:border-sage" />
                       </div>
                     </div>
-                    <input type="url" value={sponsorLink} onChange={e => setSponsorLink(e.target.value)} required placeholder="Website URL" className="w-full px-4 py-2.5 text-sm bg-white border border-border rounded-xl outline-none focus:border-sage" />
-                    <input type="text" value={sponsorLogo} onChange={e => setSponsorLogo(e.target.value)} required placeholder="Logo URL (300x300px)" className="w-full px-4 py-2.5 text-sm bg-white border border-border rounded-xl outline-none focus:border-sage" />
-                    <input type="text" maxLength={120} value={sponsorDesc} onChange={e => setSponsorDesc(e.target.value)} required placeholder="Short description (max 120 chars)" className="w-full px-4 py-2.5 text-sm bg-white border border-border rounded-xl outline-none focus:border-sage" />
-                    <button type="submit" className="w-full py-3 bg-sage text-white text-sm font-bold rounded-xl hover:opacity-90 shadow-md transition-all cursor-pointer border-none">Submit Promotion Details</button>
+                    <input type="url" value={sponsorLink} onChange={e => setSponsorLink(e.target.value)} required placeholder="Website URL" className="w-full px-4 py-2.5 text-sm bg-cream border border-border rounded-xl outline-none focus:border-sage" />
+                    <input type="text" value={sponsorLogo} onChange={e => setSponsorLogo(e.target.value)} required placeholder="Logo URL (300x300px)" className="w-full px-4 py-2.5 text-sm bg-cream border border-border rounded-xl outline-none focus:border-sage" />
+                    <input type="text" maxLength={120} value={sponsorDesc} onChange={e => setSponsorDesc(e.target.value)} required placeholder="Short description (max 120 chars)" className="w-full px-4 py-2.5 text-sm bg-cream border border-border rounded-xl outline-none focus:border-sage" />
+                    <button type="submit" className="w-full py-3 bg-sage-strong text-white text-sm font-bold rounded-xl hover:opacity-90 shadow-md transition-all cursor-pointer border-none">Submit Promotion Details</button>
                   </form>
                 ) : (
-                  <div className="p-6 bg-green-50 border border-green-100 text-green-700 rounded-2xl text-center space-y-3 font-sans">
+                  <div className="p-6 bg-beige/70 border border-border text-[#3a6b3e] rounded-2xl text-center space-y-3 font-sans">
                     <p className="text-sm font-bold">Promotion Details Submitted!</p>
                     <p className="text-xs leading-relaxed opacity-90">Your listing details have been sent for activation. You will be notified once your banner begins scrolling.</p>
-                    <button onClick={() => setPolicyModal(null)} className="px-4 py-2 bg-green-600 text-white rounded-xl text-xs hover:bg-green-700 border-none cursor-pointer">Done</button>
+                    <button onClick={() => setPolicyModal(null)} className="px-4 py-2 bg-sage-strong text-white rounded-xl text-xs hover:opacity-90 border-none cursor-pointer">Done</button>
                   </div>
                 )}
               </div>
@@ -974,17 +1016,17 @@ Choose your visibility level:
               <div className="space-y-6">
                 <p className="text-sm text-ink-soft font-sans leading-relaxed">Install <strong>The Waldorf Path</strong> on your device for quick home screen access, offline reading, and a native app experience.</p>
                 {isInstallable && deferredPrompt ? (
-                  <div className="p-5 bg-sage-pale/40 border border-sage-light/30 rounded-2xl text-center space-y-4">
-                    <p className="text-sm text-sage font-sans font-bold">📲 Install Ready!</p>
-                    <button onClick={handleInstallPWA} className="px-6 py-3 bg-sage hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all cursor-pointer border-none font-sans">Install Web App</button>
+                  <div className="p-5 bg-beige/60 border border-border/60 rounded-2xl text-center space-y-4">
+                    <p className="text-sm text-[#3a6b3e] font-sans font-bold">📲 Install Ready!</p>
+                    <button onClick={handleInstallPWA} className="px-6 py-3 bg-sage-strong hover:opacity-90 text-white text-sm font-bold rounded-xl shadow-md transition-all cursor-pointer border-none font-sans">Install Web App</button>
                   </div>
                 ) : (
-                  <div className="p-4 bg-amber-50/50 border border-amber-200/50 text-[#7a4f1a] rounded-2xl text-xs font-sans leading-relaxed">
+                  <div className="p-4 bg-cream-soft border border-border/60 text-earth-strong rounded-2xl text-xs font-sans leading-relaxed">
                     💡 Your browser may not support automatic install. Use "Add to Home Screen" from your browser menu.
                   </div>
                 )}
                 <div className="space-y-4 border-t border-border pt-4 text-xs font-sans text-ink-soft">
-                  <h4 className="font-bold text-sage uppercase tracking-wider">Manual Installation</h4>
+                  <h4 className="font-bold text-[#3a6b3e] uppercase tracking-wider">Manual Installation</h4>
                   <div className="space-y-3">
                     <div className="flex gap-2.5 items-start">
                       <span>🍎</span>
@@ -1005,10 +1047,12 @@ Choose your visibility level:
               <AboutModalContent />
             ) : (
               <div className="font-serif text-base text-ink-soft leading-relaxed whitespace-pre-wrap pr-2">
-{policyModal === 'privacy' && policyTexts.privacy}
-{policyModal === 'terms' && policyTexts.terms}
-{policyModal === 'cookies' && policyTexts.cookies}
-{policyModal === 'disclaimer' && policyTexts.disclaimer}
+{policyModal === 'privacy' && (policyTexts.privacy || DEFAULT_PRIVACY)}
+{policyModal === 'terms' && (policyTexts.terms || DEFAULT_TERMS)}
+{policyModal === 'cookies' && (policyTexts.cookies || DEFAULT_COOKIES)}
+{policyModal === 'disclaimer' && (policyTexts.disclaimer || DEFAULT_DISCLAIMER)}
+{policyModal === 'affiliate' && (policyTexts.affiliate || DEFAULT_AFFILIATE_DISCLOSURE)}
+{policyModal === 'accuracy' && (policyTexts.accuracy || DEFAULT_ACCURACY_DISCLAIMER)}
               </div>
             )}
           </div>

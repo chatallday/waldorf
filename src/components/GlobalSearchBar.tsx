@@ -9,6 +9,7 @@ import { TEMPERAMENTS, DEVELOPMENTAL_CYCLES, PRACTICAL_ARTS, VENDORS } from '../
 import { GROUNDING_DOCS } from '../data/grounding';
 import { crossWikiSearchWithAI } from '../services/geminiService';
 import { scoreMentorForQuery } from '../utils/smartSearch';
+import { resolvePublicDocumentPath } from '../data/publicDocuments';
 
 export type SearchResultType = 'mentor' | 'document' | 'living_handwork' | 'living_nutrition' | 'resource' | 'anthro_society' | 'waldorf_literature' | 'chalkboard' | 'dye_plant' | 'resale_platform' | 'daily_verse' | 'temperament' | 'developmental_cycle' | 'practical_arts' | 'vendor' | 'grounding_doc';
 
@@ -112,6 +113,9 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
       if (seen.has(key)) continue;
       const doc = documents.find(d => d.id === id);
       if (doc) {
+        const resolvedDocument = resolvePublicDocumentPath(doc.url);
+        // Quarantined script-bearing HTML must never be routed into ArticleViewer.
+        if (resolvedDocument?.isQuarantined) continue;
         merged.push({
           type: 'document',
           id: doc.id,
@@ -119,7 +123,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
           subtitle: doc.tags.slice(0, 3).map(t => `#${t}`).join(' '),
           snippet: (doc.content || '').substring(0, 150),
           navigateTo: 'documents',
-          navigateData: doc.url,
+          navigateData: resolvedDocument ? resolvedDocument.encodedPath : doc.url,
           fromAI: true,
         });
         seen.add(key);
@@ -289,6 +293,10 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
 
     // 2. Search Documents
     for (const doc of documents) {
+      const resolvedDocument = resolvePublicDocumentPath(doc.url);
+      // Quarantined script-bearing HTML must never be routed into ArticleViewer;
+      // it remains accessible from the Books > All Documents cards via a new tab.
+      if (resolvedDocument?.isQuarantined) continue;
       const titleLower = doc.title.toLowerCase();
       let score = titleMatchScore(doc.title);
       const contentLower = (doc.content || '').toLowerCase();
@@ -299,7 +307,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
         allResults.push({
           type: 'document', id: doc.id, title: doc.title,
           subtitle: doc.tags.slice(0, 3).map(t => `#${t}`).join(' '),
-          snippet: (doc.content || '').substring(0, 150), navigateTo: 'documents', navigateData: doc.url,
+          snippet: (doc.content || '').substring(0, 150), navigateTo: 'documents', navigateData: resolvedDocument ? resolvedDocument.encodedPath : doc.url,
         });
       }
     }
@@ -481,6 +489,9 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
 
     // 2. Search Documents
     for (const doc of documents) {
+      const resolvedDocument = resolvePublicDocumentPath(doc.url);
+      // Quarantined script-bearing HTML must never be routed into ArticleViewer.
+      if (resolvedDocument?.isQuarantined) continue;
       const titleLower = doc.title.toLowerCase();
       let score = titleMatchScore(doc.title);
       const contentLower = (doc.content || '').toLowerCase();
@@ -492,7 +503,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
         allResults.push({
           type: 'document', id: doc.id, title: doc.title,
           subtitle: doc.tags.slice(0, 3).map(t => `#${t}`).join(' '),
-          snippet: (doc.content || '').substring(0, 150), navigateTo: 'documents', navigateData: doc.url,
+          snippet: (doc.content || '').substring(0, 150), navigateTo: 'documents', navigateData: resolvedDocument ? resolvedDocument.encodedPath : doc.url,
         });
       }
     }
@@ -674,7 +685,15 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
     if (result.navigateTo === 'directory' && result.navigateData) {
       onNavigate('directory', { mentorId: result.navigateData });
     } else if (result.navigateTo === 'documents' && result.navigateData) {
-      onNavigate('documents', { filePath: result.navigateData, title: result.title });
+      const resolvedDocument = resolvePublicDocumentPath(result.navigateData);
+      if (resolvedDocument?.isQuarantined) {
+        window.open(resolvedDocument.encodedPath, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      onNavigate('documents', {
+        filePath: resolvedDocument ? resolvedDocument.encodedPath : result.navigateData,
+        title: (resolvedDocument && resolvedDocument.title) || result.title,
+      });
     } else if (result.navigateTo === 'external' && result.navigateData) {
       window.open(result.navigateData, '_blank', 'noopener,noreferrer');
     } else {
@@ -730,7 +749,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
   const getIcon = (type: SearchResultType) => {
     switch (type) {
       case 'mentor': return <UserIcon size={14} className="text-sage" />;
-      case 'document': return <FolderOpen size={14} className="text-[#b8943f]" />;
+      case 'document': return <FolderOpen size={14} className="text-gold-strong" />;
       case 'living_handwork': return <Leaf size={14} className="text-[#1a4a20]" />;
       case 'living_nutrition': return <Sparkles size={14} className="text-[#7a4f1a]" />;
       case 'resource': return <BookOpen size={14} className="text-[#2c4a6e]" />;
@@ -739,7 +758,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
       case 'chalkboard': return <Sparkles size={14} className="text-[#1a4a20]" />;
       case 'dye_plant': return <Leaf size={14} className="text-[#7a4f1a]" />;
       case 'resale_platform': return <Sprout size={14} className="text-[#2c4a6e]" />;
-      case 'daily_verse': return <Sparkles size={14} className="text-[#b8943f]" />;
+      case 'daily_verse': return <Sparkles size={14} className="text-gold-strong" />;
       case 'temperament': return <UserIcon size={14} className="text-[#7a4f1a]" />;
       case 'developmental_cycle': return <Sprout size={14} className="text-sage" />;
       case 'practical_arts': return <Scissors size={14} className="text-[#1a4a20]" />;
@@ -773,7 +792,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
   return (
     <div ref={containerRef} className="relative w-full max-w-xl mx-auto" role="search" aria-label="Global search">
       <div className="relative">
-        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-sage" aria-hidden="true">
+        <div className="absolute left-3 top-1/2 -translate-y-1/2 text-[#3a6b3e]" aria-hidden="true">
           <Search size={16} />
         </div>
         <input
@@ -784,7 +803,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
           onFocus={() => { if (query.trim().length >= 2) setIsOpen(true); }}
           onKeyDown={handleKeyDown}
           placeholder="Search mentors, wiki articles, handwork, music, doctor/dr/doktor..."
-          className="w-full pl-9 pr-10 py-2 bg-white border border-border rounded-full outline-none focus:border-sage focus:ring-2 focus:ring-sage/10 transition-all text-sm text-ink placeholder-ink-soft/60"
+          className="w-full pl-9 pr-10 py-2 bg-cream border border-border rounded-full outline-none focus:border-earth focus:ring-2 focus:ring-earth/10 transition-all text-sm text-ink placeholder-ink-soft/80"
           aria-label="Search The Waldorf Path"
           aria-autocomplete="list"
           aria-controls="search-results"
@@ -809,12 +828,12 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.15 }}
-            className="absolute top-full mt-1.5 left-0 right-0 bg-white border border-border rounded-2xl shadow-xl max-h-[420px] overflow-y-auto z-[300]"
+            className="absolute top-full mt-1.5 left-0 right-0 bg-cream border border-border rounded-2xl shadow-xl max-h-[420px] overflow-y-auto z-[300]"
             role="listbox"
             aria-label="Search results"
           >
-            <div className="px-3 py-2 border-b border-border/50 bg-sage-pale/20 flex items-center justify-between gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-sage">
+            <div className="px-3 py-2 border-b border-border/50 bg-beige/40 flex items-center justify-between gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[#3a6b3e]">
                 {results.length} result{results.length !== 1 ? 's' : ''} across the Waldorf Path
               </p>
               {aiLoading && (
@@ -826,7 +845,7 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
             </div>
             <div className="py-1" role="presentation">
               {results.length === 0 && aiLoading && (
-                <div className="px-4 py-6 flex items-center justify-center gap-2 text-ink-soft/70 text-xs" aria-live="polite">
+                <div className="px-4 py-6 flex items-center justify-center gap-2 text-ink-soft/80 text-xs" aria-live="polite">
                   <Loader2 size={14} className="animate-spin text-[#7a4f1a]" aria-hidden="true" />
                   <span>Nina is searching across mentors, articles, rhythms, and handwork...</span>
                 </div>
@@ -837,8 +856,8 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
                   onClick={() => handleSelect(result)}
                   role="option"
                   aria-selected={idx === selectedIndex}
-                  className={`w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-sage-pale/20 transition-colors cursor-pointer border-none bg-transparent ${
-                    idx === selectedIndex ? 'bg-sage-pale/30' : ''
+                  className={`w-full text-left px-4 py-3 flex items-start gap-3 hover:bg-beige/40 transition-colors cursor-pointer border-none bg-transparent ${
+                    idx === selectedIndex ? 'bg-beige/60' : ''
                   }`}
                 >
                   <div className="mt-0.5 shrink-0">
@@ -849,11 +868,11 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
                       <span className="font-serif font-semibold text-sm text-ink truncate">
                         {result.title}
                       </span>
-                      <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-sage-pale/50 text-sage rounded-full shrink-0">
+                      <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-beige text-[#3a6b3e] border border-border rounded-full shrink-0">
                         {getTypeLabel(result.type)}
                       </span>
                       {result.fromAI && (
-                        <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-[#fdf6e3] text-[#7a4f1a] rounded-full shrink-0 flex items-center gap-0.5" title="Found by AI semantic search">
+                        <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-beige text-earth-strong border border-border rounded-full shrink-0 flex items-center gap-0.5" title="Found by AI semantic search">
                           <Sparkles size={9} />
                           AI
                         </span>
@@ -863,12 +882,12 @@ export function GlobalSearchBar({ onNavigate }: GlobalSearchBarProps) {
                       {result.subtitle}
                     </p>
                     {result.snippet && (
-                      <p className="text-[11px] text-ink-soft/70 mt-0.5 line-clamp-1">
+                      <p className="text-[11px] text-ink-soft/80 mt-0.5 line-clamp-1">
                         {result.snippet}
                       </p>
                     )}
                   </div>
-                  <ArrowRight size={12} className="mt-1 text-ink-soft/40 shrink-0" />
+                  <ArrowRight size={12} className="mt-1 text-ink-soft/80 shrink-0" />
                 </button>
               ))}
             </div>
